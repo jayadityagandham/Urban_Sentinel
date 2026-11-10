@@ -26,6 +26,8 @@ class AnomalyVisualizer:
     COLOR_BLOCKAGE_CRIT = (0, 0, 255)        # Emergency Red
     COLOR_BLOCKAGE_PART = (0, 165, 255)      # Warning Orange
     COLOR_ROADSIDE_OK = (0, 220, 0)          # Clear Green
+    COLOR_WATER_LEAK = (255, 170, 0)         # Aqua / Sky Blue
+    COLOR_WATER_VERIFIED = (255, 100, 0)     # High-priority Deep Marine Blue
 
     @staticmethod
     def _draw_hud_banner(img: np.ndarray, result: Dict[str, Any]) -> np.ndarray:
@@ -240,7 +242,32 @@ class AnomalyVisualizer:
             cv2.rectangle(img, (x1, badge_y1), (x1 + tw + 10, badge_y1 + th + 8), color, -1)
             cv2.putText(img, tag, (x1 + 5, badge_y1 + th + 2), cv2.FONT_HERSHEY_DUPLEX, 0.48, (255, 255, 255), 1, cv2.LINE_AA)
 
-        # 5. Top Executive HUD Banner
+        # 5. Draw Surface Water Leakages & Pipeline Ruptures
+        for wl in result.get("water_leaks", []):
+            x1, y1, x2, y2 = map(int, wl["bbox"])
+            x1, y1 = max(0, x1), max(0, y1)
+            x2, y2 = min(w - 1, x2), min(h - 1, y2)
+
+            conf = wl["confidence"]
+            unc = wl.get("uncertainty", 1.0 - conf)
+            is_corroborated = wl.get("corroborated_by_acoustic", False)
+
+            color = self.COLOR_WATER_VERIFIED if is_corroborated else self.COLOR_WATER_LEAK
+            cv2.rectangle(img, (x1, y1), (x2, y2), (0, 0, 0), 4)
+            cv2.rectangle(img, (x1, y1), (x2, y2), color, 3)
+
+            if is_corroborated:
+                joint_conf = wl.get("joint_confidence", 0.96)
+                leak_tag = f"ACOUSTIC CORROBORATED: UNDERGROUND PIPE RUPTURE ({joint_conf*100:.0f}%)"
+            else:
+                leak_tag = f"SURFACE WATER LEAKAGE {conf*100:.0f}% (Unc:{unc*100:.0f}%) [ACOUSTIC VERIF REQ]"
+
+            (tw, th), _ = cv2.getTextSize(leak_tag, cv2.FONT_HERSHEY_DUPLEX, 0.46, 1)
+            badge_y1 = max(banner_min_y, y1 - 24)
+            cv2.rectangle(img, (x1, badge_y1), (x1 + tw + 10, badge_y1 + th + 8), color, -1)
+            cv2.putText(img, leak_tag, (x1 + 5, badge_y1 + th + 2), cv2.FONT_HERSHEY_DUPLEX, 0.46, (255, 255, 255), 1, cv2.LINE_AA)
+
+        # 6. Top Executive HUD Banner
         img = self._draw_hud_banner(img, result)
 
         # Save to disk

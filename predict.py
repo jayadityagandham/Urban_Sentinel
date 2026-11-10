@@ -77,6 +77,54 @@ def run_vlm_anomaly_mode(image_path: Path, output_path: str = None):
     print(f"  Annotated VLM visual evidence saved to: {out_p}\n")
 
 
+def run_verification_mode(image_path: Path, output_path: str = None):
+    """Executes closed-loop Objective 1 (VLM Perception) + Objective 2 (Verification Policy)."""
+    from src.vlm_anomaly_engine import VisionLanguageAnomalyEngine
+    from src.uncertainty_verification_policy import UncertaintyVerificationPolicyEngine
+    from src.anomaly_visualizer import AnomalyVisualizer
+
+    print("\n" + "=" * 70)
+    print("  URBAN SENTINEL: OBJECTIVES 1 & 2 CLOSED-LOOP VERIFICATION")
+    print("  Perception (VLM) + Evidence Acquisition Policy (Verification-Before-Action)")
+    print("=" * 70)
+    print(f"  Target Image: {image_path.name}")
+
+    vlm = VisionLanguageAnomalyEngine()
+    policy = UncertaintyVerificationPolicyEngine()
+    visualizer = AnomalyVisualizer()
+
+    res = vlm.inspect_scene(image_path)
+    h, w = res["image_shape"]
+    print(f"\n  [VLM SCENE TRANSCRIPTION]: \"{res.get('vlm_transcription', 'N/A')}\"")
+    print(f"  * Anomalies Detected: {res['anomaly_count']}")
+
+    decisions = []
+    for a in res.get("anomalies", []):
+        d = policy.evaluate_candidate_incident(
+            defect_type=a["defect_type"],
+            category=a["category"],
+            confidence=a["confidence"],
+            bbox=a["bbox"],
+            image_shape=(h, w)
+        )
+        decisions.append(d)
+        print(f"\n    >> Candidate: [{d.category}] {d.defect_type}")
+        print(f"       Policy Zone:  [{d.policy_zone}]")
+        if d.secondary_modality_queried:
+            print(f"       Queried:      {d.secondary_modality_queried}")
+        print(f"       Decision:     [{d.final_verification_status}]")
+        print(f"       Joint Conf:   {d.joint_confidence*100:.1f}% (Uncertainty: {d.joint_uncertainty*100:.1f}%)")
+        print(f"       Routing:      {d.department}")
+        print(f"       Work Order:   {d.work_order_action}")
+        if d.cost_saved_usd > 0:
+            print(f"       Cost Saved:   ${d.cost_saved_usd:.2f} (False dispatch prevented!)")
+
+    out_p = Path(output_path) if output_path else (RESULTS_DIR / f"verified_{image_path.name}")
+    visualizer.render_inspection(image_path, res, output_path=out_p)
+    print("\n" + "-" * 70)
+    print(f"  Verified visual evidence saved to: {out_p}\n")
+
+
 def run_master_anomaly_mode(image_path: Path, output_path: str = None):
     """Executes full municipal anomaly assessment on the image."""
     from src.civic_anomaly_engine import CivicAnomalyEngine
@@ -129,6 +177,7 @@ def run_legacy_detector_mode(category: str, image_path: Path, conf: float, outpu
 
 def main():
     parser = argparse.ArgumentParser(description="Urban Sentinel Anomaly Predictor")
+    parser.add_argument("--verify", action="store_true", help="Run Closed-Loop Objectives 1 & 2 Verification (VLM + Uncertainty Policy)")
     parser.add_argument("--vlm", action="store_true", help="Run Vision-Language Model (VLM) Grounded Perception (OWLv2 + BLIP)")
     parser.add_argument("--anomaly", action="store_true", help="Run Master Anomaly Assessment Engine")
     parser.add_argument("--type", type=str, default="rdd", choices=["rdd", "garbage", "manhole"], help="Single detection category")
@@ -144,7 +193,9 @@ def main():
         img_path = pick_sample_image("garbage" if args.type == "garbage" else "rdd")
         print(f"No image supplied. Auto-selected representative sample: {img_path.name}")
 
-    if args.vlm:
+    if args.verify:
+        run_verification_mode(img_path, args.output)
+    elif args.vlm:
         run_vlm_anomaly_mode(img_path, args.output)
     elif args.anomaly:
         run_master_anomaly_mode(img_path, args.output)

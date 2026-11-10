@@ -74,7 +74,7 @@ MUNICIPAL_GROUNDING_CONCEPTS = [
         "action": "Manhole cover verified secured. Routine surveillance log."
     },
     {
-        "phrase": "a pile of garbage or trash dump",
+        "phrase": "a pile of garbage or trash dump on the street",
         "defect_type": "waste_dump",
         "display_name": "Municipal Waste Dump",
         "category": "WASTE_ACCUMULATION_DUMP",
@@ -94,6 +94,28 @@ MUNICIPAL_GROUNDING_CONCEPTS = [
         "hazard_multiplier": 15.0,
         "department": "Disaster Response Force (DRF) & Emergency Traffic Management",
         "action": "Immediate emergency clearance: Road obstructed by fallen tree."
+    },
+    {
+        "phrase": "concrete construction barriers or rubble blocking the road",
+        "defect_type": "construction_barrier_blockage",
+        "display_name": "Road Construction Barrier Obstruction",
+        "category": "ROAD_BLOCKAGE_HAZARD",
+        "severity": "CRITICAL",
+        "base_hazard": 85.0,
+        "hazard_multiplier": 15.0,
+        "department": "Traffic Police & Municipal Infrastructure Division",
+        "action": "CRITICAL: Roadway obstructed by construction barriers / debris. Divert traffic and clear lanes."
+    },
+    {
+        "phrase": "water flooding or water leakage stream on the road",
+        "defect_type": "surface_water_leakage",
+        "display_name": "Surface Water Leakage / Ponding",
+        "category": "WATER_INFRASTRUCTURE_RUPTURE",
+        "severity": "HIGH",
+        "base_hazard": 70.0,
+        "hazard_multiplier": 22.0,
+        "department": "HMWSSB Water Supply & Pipeline Maintenance",
+        "action": "Active water leakage on road. Trigger subterranean acoustic sensor corroboration."
     }
 ]
 
@@ -282,6 +304,7 @@ class VisionLanguageAnomalyEngine:
         manhole_alerts = []
         waste_piles = []
         blockage_candidates = []
+        water_leaks = []
 
         for d in deduped:
             c = d["concept"]
@@ -344,6 +367,16 @@ class VisionLanguageAnomalyEngine:
                     "object_label": c["display_name"],
                     "confidence": conf
                 })
+            elif c["category"] == "WATER_INFRASTRUCTURE_RUPTURE":
+                water_leaks.append({
+                    "leak_id": f"VLM-LEAK-{len(water_leaks)+1:02d}",
+                    "bbox": box,
+                    "defect_type": c["display_name"],
+                    "confidence": conf,
+                    "uncertainty": unc,
+                    "hazard_score": hazard,
+                    "action_required": c["action"]
+                })
 
         # 5. Road Blockage Geometric Analysis
         blockage_assessments = []
@@ -377,6 +410,7 @@ class VisionLanguageAnomalyEngine:
             "manhole_alerts": manhole_alerts,
             "waste_piles": waste_piles,
             "blockage_assessments": blockage_assessments,
+            "water_leaks": water_leaks,
             "latency_ms": latency_ms,
             "fps": fps,
             "location": location or {"lat": 17.4435, "lng": 78.3482, "zone": "Hyderabad-West"}

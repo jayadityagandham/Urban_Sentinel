@@ -1,0 +1,133 @@
+[
+  {
+    "scenario_id": "SCENARIO_1_ROAD_BLOCKAGE_BARRIERS",
+    "title": "Road Blockage (Non-Tree): Concrete Construction Barriers & Rubble",
+    "defect_type": "construction_barrier_blockage",
+    "category": "ROAD_BLOCKAGE_HAZARD",
+    "vlm_transcription": "A street with a bunch of debris on the side of it",
+    "initial_confidence": 0.3301,
+    "initial_uncertainty": 0.6699,
+    "policy_zone": "ACTIVE_EVIDENCE_ACQUISITION",
+    "secondary_modality_queried": "road_corridor_geometry",
+    "secondary_sensor_telemetry": {
+      "lane_corridor_overlap_pct": 49.2,
+      "blockage_status": "PARTIAL_ROAD_BLOCKAGE",
+      "spatial_bbox": [
+        207.06,
+        320.42,
+        682.18,
+        455.41
+      ],
+      "corridor_lateral_span_px": 963.1999999999999
+    },
+    "final_status": "VERIFIED_DISPATCH_ORDER",
+    "joint_confidence": 0.5269,
+    "joint_uncertainty": 0.4731,
+    "department": "Traffic Police & Disaster Response Force (DRF)",
+    "work_order_action": "CRITICAL: Corridor geometry confirms 49.2% lane blockage. Immediate emergency diversion and barrier removal team dispatched.",
+    "cost_saved_usd": 0.0,
+    "rendered_image": "C:\\Users\\krant\\Downloads\\Urban_Sentinel\\results\\predictions\\mentor_review\\scenario_1_road_blockage_barriers.jpg",
+    "artifact_image": "C:\\Users\\krant\\.gemini\\antigravity\\brain\\deab7ebc-0235-431d-8d11-a09c610841b9\\scenario_1_road_blockage_barriers.jpg"
+  },
+  {
+    "scenario_id": "SCENARIO_2_MASSIVE_WASTE_DUMP",
+    "title": "Severe Municipal Waste Accumulation Dump on City Street",
+    "defect_type": "waste_dump",
+    "category": "WASTE_ACCUMULATION_DUMP",
+    "vlm_transcription": "A pile of trash on the side of a street",
+    "initial_confidence": 0.2871,
+    "initial_uncertainty": 0.7129,
+    "policy_zone": "ACTIVE_EVIDENCE_ACQUISITION",
+    "secondary_modality_queried": "spatial_waste_clustering",
+    "secondary_sensor_telemetry": {
+      "waste_spatial_area_pct": 26.22,
+      "clustering_classification": "SEVERE_MUNICIPAL_DUMP"
+    },
+    "final_status": "VERIFIED_DISPATCH_ORDER",
+    "joint_confidence": 0.6871,
+    "joint_uncertainty": 0.3129,
+    "department": "Solid Waste Management (SWM) Heavy Fleet",
+    "work_order_action": "VERIFIED: Extensive municipal waste dump spanning 26.22% of scene. Dispatching heavy compactor truck.",
+    "cost_saved_usd": 0.0,
+    "rendered_image": "C:\\Users\\krant\\Downloads\\Urban_Sentinel\\results\\predictions\\mentor_review\\scenario_2_massive_waste_dump.jpg",
+    "artifact_image": "C:\\Users\\krant\\.gemini\\antigravity\\brain\\deab7ebc-0235-431d-8d11-a09c610841b9\\scenario_2_massive_waste_dump.jpg"
+  },
+  {
+    "scenario_id": "SCENARIO_3_WATER_LEAK_ACOUSTIC_CONFIRMED",
+    "title": "Street Water Leakage + Subterranean Acoustic Sensor Corroboration (Burst Pipeline)",
+    "defect_type": "surface_water_leakage",
+    "category": "WATER_INFRASTRUCTURE_RUPTURE",
+    "vlm_transcription": "A street with a large puddle of water",
+    "initial_confidence": 0.4527,
+    "initial_uncertainty": 0.5473,
+    "policy_zone": "ACTIVE_EVIDENCE_ACQUISITION",
+    "secondary_modality_queried": "subterranean_acoustic_1d_densenet",
+    "secondary_sensor_telemetry": {
+      "sensor_id": "IOT-PIPE-HYDRO-0428",
+      "subterranean_depth_m": 1.8,
+      "pipeline_material": "Ductile Iron Main (300mm)",
+      "acoustic_inference_latency_ms": 21.223,
+      "detected_acoustic_class": "leak",
+      "leak_emission_probability": 0.9992,
+      "dominant_resonance_hz": 120.0
+    },
+    "final_status": "VERIFIED_DISPATCH_ORDER",
+    "joint_confidence": 0.9996,
+    "joint_uncertainty": 0.0004,
+    "department": "HMWSSB Emergency Water Transmission Division",
+    "work_order_action": "EMERGENCY DISPATCH: Subterranean acoustic sensor confirmed active 120Hz/240Hz pipeline rupture. Isolate sector valve V-12 and deploy excavation team.",
+    "cost_saved_usd": 0.0,
+    "rendered_image": "C:\\Users\\krant\\Downloads\\Urban_Sentinel\\results\\predictions\\mentor_review\\scenario_3_water_leak_acoustic_confirmed.jpg",
+    "artifact_image": "C:\\Users\\krant\\.gemini\\antigravity\\brain\\deab7ebc-0235-431d-8d11-a09c610841b9\\scenario_3_water_leak_acoustic_confirmed.jpg"
+  },
+  {
+    "scenario_id": "SCENARIO_4_WATER_PUDDLE_FALSE_ALARM_DISMISSED",
+    "title": "False-Alarm Mitigation: Surface Rain Puddle Dismissal (Acoustic Corroborated)",
+    "defect_type": "surface_water_leakage",
+    "category": "WATER_INFRASTRUCTURE_RUPTURE",
+    "vlm_transcription": "A street with a large puddle of water",
+    "initial_confidence": 0.4527,
+    "initial_uncertainty": 0.5473,
+    "policy_zone": "ACTIVE_EVIDENCE_ACQUISITION",
+    "secondary_modality_queried": "subterranean_acoustic_1d_densenet",
+    "secondary_sensor_telemetry": {
+      "sensor_id": "IOT-PIPE-HYDRO-0428",
+      "subterranean_depth_m": 1.8,
+      "pipeline_material": "Ductile Iron Main (300mm)",
+      "acoustic_inference_latency_ms": 2.593,
+      "detected_acoustic_class": "normal_flow",
+      "leak_emission_probability": 0.0677,
+      "dominant_resonance_hz": 16.0
+    },
+    "final_status": "DISMISSED_FALSE_ALARM",
+    "joint_confidence": 0.9323,
+    "joint_uncertainty": 0.0677,
+    "department": "Stormwater Runoff Audit",
+    "work_order_action": "DISMISSED: Acoustic telemetry shows normal laminar flow. Visual water is harmless surface runoff. Preserved $1400 in excavation costs.",
+    "cost_saved_usd": 1400.0,
+    "rendered_image": "C:\\Users\\krant\\Downloads\\Urban_Sentinel\\results\\predictions\\mentor_review\\scenario_4_water_puddle_false_alarm_dismissed.jpg",
+    "artifact_image": "C:\\Users\\krant\\.gemini\\antigravity\\brain\\deab7ebc-0235-431d-8d11-a09c610841b9\\scenario_4_water_puddle_false_alarm_dismissed.jpg"
+  },
+  {
+    "scenario_id": "SCENARIO_5_CO_OCCURRING_POTHOLE_AND_DRAIN",
+    "title": "Co-Occurring Infrastructure: Pothole Crater + Secured Drainage Grate",
+    "defect_type": "pothole",
+    "category": "ROAD_SURFACE_FAILURE",
+    "vlm_transcription": "A small car is parked on the side of the road",
+    "initial_confidence": 0.3004,
+    "initial_uncertainty": 0.6996,
+    "policy_zone": "ACTIVE_EVIDENCE_ACQUISITION",
+    "secondary_modality_queried": "spatial_consistency_filter",
+    "secondary_sensor_telemetry": {
+      "status": "corroborated_by_temporal_stability"
+    },
+    "final_status": "VERIFIED_DISPATCH_ORDER",
+    "joint_confidence": 0.6504,
+    "joint_uncertainty": 0.3496,
+    "department": "GHMC / PWD Road Maintenance Division",
+    "work_order_action": "Corroborated by spatial consistency filter. Dispatching repair ticket.",
+    "cost_saved_usd": 0.0,
+    "rendered_image": "C:\\Users\\krant\\Downloads\\Urban_Sentinel\\results\\predictions\\mentor_review\\scenario_5_co_occurring_pothole_and_drain.jpg",
+    "artifact_image": "C:\\Users\\krant\\.gemini\\antigravity\\brain\\deab7ebc-0235-431d-8d11-a09c610841b9\\scenario_5_co_occurring_pothole_and_drain.jpg"
+  }
+]
