@@ -41,6 +41,42 @@ def pick_sample_image(category: str) -> Path:
     raise FileNotFoundError("No sample test images found.")
 
 
+def run_vlm_anomaly_mode(image_path: Path, output_path: str = None):
+    """Executes Vision-Language Model (VLM) grounded anomaly inspection & transcription."""
+    from src.vlm_anomaly_engine import VisionLanguageAnomalyEngine
+    from src.anomaly_visualizer import AnomalyVisualizer
+
+    print("\n" + "=" * 70)
+    print("  URBAN SENTINEL: VISION-LANGUAGE MODEL (VLM) PERCEPTION")
+    print("  Powered by OWLv2 (Grounded Open-Vocabulary ViT) + BLIP (Scene Transcriber)")
+    print("=" * 70)
+    print(f"  Target Image: {image_path.name}")
+
+    engine = VisionLanguageAnomalyEngine()
+    visualizer = AnomalyVisualizer()
+
+    res = engine.inspect_scene(image_path)
+
+    print(f"\n  [VLM SCENE TRANSCRIPTION]")
+    print(f"  * \"{res.get('vlm_transcription', 'N/A')}\"")
+
+    print(f"\n  [INSPECTION RESULTS]")
+    print(f"  * Total Anomalies Detected: {res['anomaly_count']}")
+    print(f"  * Overall Scene Hazard:     {res['overall_scene_hazard']}/100")
+    print(f"  * GPU Latency:              {res['latency_ms']} ms ({res['fps']} FPS)")
+
+    for a in res["anomalies"]:
+        print(f"\n    >> [{a['category']}] - {a['title']}")
+        print(f"       Severity: {a['severity']:<8} | Hazard: {a['hazard_index']}/100 | Verification: {a['verification_status']}")
+        print(f"       Routing:  {a['department']}")
+        print(f"       Action:   {a['action']}")
+
+    out_p = Path(output_path) if output_path else (RESULTS_DIR / f"vlm_assessment_{image_path.name}")
+    visualizer.render_inspection(image_path, res, output_path=out_p)
+    print("\n" + "-" * 70)
+    print(f"  Annotated VLM visual evidence saved to: {out_p}\n")
+
+
 def run_master_anomaly_mode(image_path: Path, output_path: str = None):
     """Executes full municipal anomaly assessment on the image."""
     from src.civic_anomaly_engine import CivicAnomalyEngine
@@ -93,6 +129,7 @@ def run_legacy_detector_mode(category: str, image_path: Path, conf: float, outpu
 
 def main():
     parser = argparse.ArgumentParser(description="Urban Sentinel Anomaly Predictor")
+    parser.add_argument("--vlm", action="store_true", help="Run Vision-Language Model (VLM) Grounded Perception (OWLv2 + BLIP)")
     parser.add_argument("--anomaly", action="store_true", help="Run Master Anomaly Assessment Engine")
     parser.add_argument("--type", type=str, default="rdd", choices=["rdd", "garbage", "manhole"], help="Single detection category")
     parser.add_argument("--image", type=str, default=None, help="Input image path (optional)")
@@ -107,7 +144,9 @@ def main():
         img_path = pick_sample_image("garbage" if args.type == "garbage" else "rdd")
         print(f"No image supplied. Auto-selected representative sample: {img_path.name}")
 
-    if args.anomaly:
+    if args.vlm:
+        run_vlm_anomaly_mode(img_path, args.output)
+    elif args.anomaly:
         run_master_anomaly_mode(img_path, args.output)
     else:
         run_legacy_detector_mode(args.type, img_path, args.conf, args.output)

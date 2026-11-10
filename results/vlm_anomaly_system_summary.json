@@ -1,0 +1,38 @@
+[
+  {
+    "scenario": "Road Surface Failure (Pothole Crater)",
+    "image": "0040_jpg.rf.ce9dde51c6f4e3fdfb4ad43b0ab1a623.jpg",
+    "transcription": "A pothole in the road",
+    "hazard_score": 94.4,
+    "anomalies": 2,
+    "latency_ms": 195.51,
+    "visual_file": "vlm_scenario1_pothole_transcribed.jpg"
+  },
+  {
+    "scenario": "Co-occurring Defects (Pothole & Storm Drain Grate in Same Frame)",
+    "image": "0081_jpg.rf.d1735a9bb243cb526d9e3e094531c94b.jpg",
+    "transcription": "A small car is parked on the side of the road",
+    "hazard_score": 92.6,
+    "anomalies": 3,
+    "latency_ms": 245.28,
+    "visual_file": "vlm_scenario2_co_occurring_grate_and_pothole.jpg"
+  },
+  {
+    "scenario": "Catalog Specimen Filter (Paint Can on White Studio Backdrop)",
+    "image": "metal1000_jpg.rf.f972491130c59d3bff7e97b22e8e2980.jpg",
+    "transcription": "A grey trash can with a lid",
+    "hazard_score": 0.0,
+    "anomalies": 0,
+    "latency_ms": 112.95,
+    "visual_file": "vlm_scenario3_catalog_specimen_filtered.jpg"
+  },
+  {
+    "scenario": "Critical Road Obstruction (Fallen Tree Across Traffic Lanes)",
+    "image": "fallen_tree_road_blocked.jpg",
+    "transcription": "A tree that is laying on the side of a road",
+    "hazard_score": 89.2,
+    "anomalies": 2,
+    "latency_ms": 266.85,
+    "visual_file": "vlm_scenario4_fallen_tree_blockage.jpg"
+  }
+]

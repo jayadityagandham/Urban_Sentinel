@@ -31,7 +31,8 @@ class AnomalyVisualizer:
     def _draw_hud_banner(img: np.ndarray, result: Dict[str, Any]) -> np.ndarray:
         """Renders executive municipal HUD banner at the top of the image."""
         h, w = img.shape[:2]
-        banner_h = 75
+        vlm_trans = result.get("vlm_transcription")
+        banner_h = 98 if vlm_trans else 75
 
         # Create dark translucent banner
         overlay = img.copy()
@@ -40,12 +41,13 @@ class AnomalyVisualizer:
         cv2.line(img, (0, banner_h), (w, banner_h), (0, 180, 255), 2)
 
         # Title
+        model_tag = " [VLM MODE - RTX 4080]" if vlm_trans else ""
         cv2.putText(
             img,
-            "URBAN SENTINEL: MUNICIPAL INFRASTRUCTURE INSPECTION",
+            f"URBAN SENTINEL: MUNICIPAL INFRASTRUCTURE INSPECTION{model_tag}",
             (15, 26),
             cv2.FONT_HERSHEY_DUPLEX,
-            0.62,
+            0.60,
             (255, 255, 255),
             1,
             cv2.LINE_AA
@@ -103,13 +105,26 @@ class AnomalyVisualizer:
         cv2.putText(
             img,
             stats_str,
-            (15, 56),
+            (15, 54),
             cv2.FONT_HERSHEY_SIMPLEX,
-            0.44,
+            0.43,
             (210, 210, 210),
             1,
             cv2.LINE_AA
         )
+
+        # VLM Transcription Line
+        if vlm_trans:
+            cv2.putText(
+                img,
+                f"VLM TRANSCRIPTION: \"{vlm_trans}\"",
+                (15, 80),
+                cv2.FONT_HERSHEY_DUPLEX,
+                0.46,
+                (0, 220, 255),
+                1,
+                cv2.LINE_AA
+            )
 
         return img
 
@@ -128,6 +143,7 @@ class AnomalyVisualizer:
             img = image.copy()
 
         h, w = img.shape[:2]
+        banner_min_y = 104 if result.get("vlm_transcription") else 82
 
         # 1. Draw Road Surface Damage (Potholes + Cracks)
         for rd in result.get("road_damage", []):
@@ -148,7 +164,7 @@ class AnomalyVisualizer:
 
             label = f"{name.upper()} {conf*100:.0f}% (Unc:{unc*100:.0f}%)"
             (tw, th), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.46, 1)
-            badge_y1 = max(78, y1 - 22)
+            badge_y1 = max(banner_min_y, y1 - 22)
             cv2.rectangle(img, (x1, badge_y1), (x1 + tw + 8, badge_y1 + th + 6), color, -1)
             cv2.putText(img, label, (x1 + 4, badge_y1 + th + 1), cv2.FONT_HERSHEY_SIMPLEX, 0.46, (255, 255, 255), 1, cv2.LINE_AA)
 
@@ -171,7 +187,7 @@ class AnomalyVisualizer:
             label = display_label or (f"HAZARDOUS MANHOLE: {status.upper()} ({conf*100:.0f}%)" if is_hazard else f"DRAINAGE: {status.upper()} ({conf*100:.0f}%)")
 
             (tw, th), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.44, 1)
-            badge_y1 = max(78, y1 - 22)
+            badge_y1 = max(banner_min_y, y1 - 22)
             cv2.rectangle(img, (x1, badge_y1), (x1 + tw + 8, badge_y1 + th + 6), color, -1)
             cv2.putText(img, label, (x1 + 4, badge_y1 + th + 1), cv2.FONT_HERSHEY_SIMPLEX, 0.44, (255, 255, 255) if is_hazard else (0, 0, 0), 1, cv2.LINE_AA)
 
@@ -192,7 +208,7 @@ class AnomalyVisualizer:
 
             pile_label = f"WASTE ACCUMULATION DUMP ({area_pct}% AREA) | {conf*100:.0f}%"
             (tw, th), _ = cv2.getTextSize(pile_label, cv2.FONT_HERSHEY_SIMPLEX, 0.44, 1)
-            badge_y1 = max(78, y1 - 22)
+            badge_y1 = max(banner_min_y, y1 - 22)
             cv2.rectangle(img, (x1, badge_y1), (x1 + tw + 8, badge_y1 + th + 6), (0, 190, 230), -1)
             cv2.putText(img, pile_label, (x1 + 4, badge_y1 + th + 1), cv2.FONT_HERSHEY_DUPLEX, 0.44, (0, 0, 0), 1, cv2.LINE_AA)
 
