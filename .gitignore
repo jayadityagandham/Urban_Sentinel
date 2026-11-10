@@ -22,9 +22,8 @@ env/
 Thumbs.db
 .DS_Store
 
-# Large model weights (tracked via Git LFS or downloaded separately)
-# Uncomment below if you want to exclude model weights from the repo:
-# models/*.pt
+# Large model weights (>100MB exceeds GitHub limit)
+models/tombini_manhole.pt
 
 # Results (regeneratable)
 # results/predictions/

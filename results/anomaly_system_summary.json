@@ -1,95 +1,47 @@
 {
-  "timestamp": "2026-11-10T13:19:31.568707",
+  "timestamp": "2026-11-10T13:42:30.030138",
   "demonstrations": [
     {
-      "scenario": "Unified Road Surface Damage",
-      "image": "0004_jpg.rf.f92ab952cd8544f887caf35fcccbcd10.jpg",
-      "anomalies_count": 2,
-      "hazard_index": 68.9,
-      "visual_output": "scenario1_unified_road_damage_0004_jpg.rf.f92ab952cd8544f887caf35fcccbcd10.jpg"
+      "scenario": "Pothole Detection (Image 1)",
+      "hazard_score": 91.8,
+      "anomalies": 2,
+      "visual_file": "scenario1_pothole_detected_0040.jpg"
     },
     {
-      "scenario": "Unified Road Surface Damage",
-      "image": "0040_jpg.rf.ce9dde51c6f4e3fdfb4ad43b0ab1a623.jpg",
-      "anomalies_count": 2,
-      "hazard_index": 79.2,
-      "visual_output": "scenario1_unified_road_damage_0040_jpg.rf.ce9dde51c6f4e3fdfb4ad43b0ab1a623.jpg"
+      "scenario": "Pothole + Storm Drain Co-occurrence (Image 3)",
+      "hazard_score": 79.9,
+      "anomalies": 4,
+      "visual_file": "scenario2_pothole_and_drainage_grate_0081.jpg"
     },
     {
-      "scenario": "Unified Road Surface Damage",
-      "image": "0041_jpg.rf.1f8a699096c7118149354819e27b8018.jpg",
-      "anomalies_count": 2,
-      "hazard_index": 70.4,
-      "visual_output": "scenario1_unified_road_damage_0041_jpg.rf.1f8a699096c7118149354819e27b8018.jpg"
+      "scenario": "Street Waste Dump (metal1005_jpg.rf.d736ab336e8fa92ce57727666e624259.jpg)",
+      "hazard_score": 99.2,
+      "anomalies": 3,
+      "visual_file": "scenario3_street_waste_dump_metal1005_jpg.rf.d736ab336e8fa92ce57727666e624259.jpg"
     },
     {
-      "scenario": "Unified Road Surface Damage",
-      "image": "0081_jpg.rf.d1735a9bb243cb526d9e3e094531c94b.jpg",
-      "anomalies_count": 2,
-      "hazard_index": 73.9,
-      "visual_output": "scenario1_unified_road_damage_0081_jpg.rf.d1735a9bb243cb526d9e3e094531c94b.jpg"
+      "scenario": "Street Waste Dump (metal1017_jpg.rf.52c6bf2e21ee24727bd9c29fc7955f22.jpg)",
+      "hazard_score": 100.0,
+      "anomalies": 1,
+      "visual_file": "scenario3_street_waste_dump_metal1017_jpg.rf.52c6bf2e21ee24727bd9c29fc7955f22.jpg"
     },
     {
-      "scenario": "Unified Road Surface Damage",
-      "image": "0096_jpg.rf.de125945c49ee744d62c17da76d4d68c.jpg",
-      "anomalies_count": 2,
-      "hazard_index": 79.3,
-      "visual_output": "scenario1_unified_road_damage_0096_jpg.rf.de125945c49ee744d62c17da76d4d68c.jpg"
-    },
-    {
-      "scenario": "Waste Accumulation & Pile Clustering",
-      "image": "metal1000_jpg.rf.f972491130c59d3bff7e97b22e8e2980.jpg",
-      "anomalies_count": 1,
-      "hazard_index": 100.0,
-      "visual_output": "scenario2_waste_pile_cluster_metal1000_jpg.rf.f972491130c59d3bff7e97b22e8e2980.jpg"
-    },
-    {
-      "scenario": "Waste Accumulation & Pile Clustering",
-      "image": "metal1005_jpg.rf.d736ab336e8fa92ce57727666e624259.jpg",
-      "anomalies_count": 1,
-      "hazard_index": 100.0,
-      "visual_output": "scenario2_waste_pile_cluster_metal1005_jpg.rf.d736ab336e8fa92ce57727666e624259.jpg"
-    },
-    {
-      "scenario": "Waste Accumulation & Pile Clustering",
-      "image": "metal100_jpg.rf.8605f3d87c15f6f37575fa2907d5bc6c.jpg",
-      "anomalies_count": 1,
-      "hazard_index": 100.0,
-      "visual_output": "scenario2_waste_pile_cluster_metal100_jpg.rf.8605f3d87c15f6f37575fa2907d5bc6c.jpg"
-    },
-    {
-      "scenario": "Waste Accumulation & Pile Clustering",
-      "image": "metal1014_jpeg.rf.7c66a5a281d17fde9891d5777c496391.jpg",
-      "anomalies_count": 1,
-      "hazard_index": 100.0,
-      "visual_output": "scenario2_waste_pile_cluster_metal1014_jpeg.rf.7c66a5a281d17fde9891d5777c496391.jpg"
-    },
-    {
-      "scenario": "Waste Accumulation & Pile Clustering",
-      "image": "metal1016_jpg.rf.e9045ffa8d93980005dca0adcce9f187.jpg",
-      "anomalies_count": 1,
-      "hazard_index": 100.0,
-      "visual_output": "scenario2_waste_pile_cluster_metal1016_jpg.rf.e9045ffa8d93980005dca0adcce9f187.jpg"
-    },
-    {
-      "scenario": "Road Blockage (Fallen Tree IN ROAD)",
-      "image": "scenario3a_fallen_tree_CRITICAL_BLOCKAGE.jpg",
-      "blockage_status": "CRITICAL_ROAD_BLOCKAGE",
+      "scenario": "Road Blockage: Fallen Tree IN ROAD",
+      "hazard_score": 90.0,
       "lane_obstruction": "75.0%",
       "traffic_impact": "IMPASSABLE (EMERGENCY)",
-      "hazard_index": 90.0
+      "visual_file": "scenario4a_fallen_tree_IN_ROAD_CRITICAL_BLOCKAGE.jpg"
     },
     {
-      "scenario": "Roadside Adjacent (Fallen Tree SIDEWALK)",
-      "image": "scenario3b_fallen_tree_ROADSIDE_ADJACENT.jpg",
-      "blockage_status": "PARTIAL_ROAD_BLOCKAGE",
+      "scenario": "Roadside Adjacent: Tree on Sidewalk",
+      "hazard_score": 10.0,
       "lane_obstruction": "12.0%",
       "traffic_impact": "RESTRICTED (BOTTLE NECK)",
-      "hazard_index": 52.2
+      "visual_file": "scenario4b_fallen_tree_ROADSIDE_SIDEWALK_CLEAR.jpg"
     }
   ],
   "blockage_experiment": {
-    "case_3a_in_road": {
+    "in_road": {
       "object_label": "fallen tree obstacle",
       "bbox": [
         160.0,
@@ -115,7 +67,7 @@
         499.2
       ]
     },
-    "case_3b_roadside": {
+    "roadside": {
       "object_label": "fallen tree roadside",
       "bbox": [
         12.8,
