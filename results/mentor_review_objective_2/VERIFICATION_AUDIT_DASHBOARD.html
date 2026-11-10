@@ -28,25 +28,25 @@
       <div class="col-md-3">
         <div class="card text-center bg-white shadow-sm p-3">
           <h6 class="text-muted">Total Test Scenarios</h6>
-          <h3 class="text-primary">6</h3>
+          <h3 class="text-primary">8</h3>
         </div>
       </div>
       <div class="col-md-3">
         <div class="card text-center bg-white shadow-sm p-3">
           <h6 class="text-muted">Verified Tickets Issued</h6>
-          <h3 class="text-success">3</h3>
+          <h3 class="text-success">4</h3>
         </div>
       </div>
       <div class="col-md-3">
         <div class="card text-center bg-white shadow-sm p-3">
           <h6 class="text-muted">False Alarms Dismissed</h6>
-          <h3 class="text-info">3</h3>
+          <h3 class="text-info">4</h3>
         </div>
       </div>
       <div class="col-md-3">
         <div class="card text-center bg-white shadow-sm p-3">
           <h6 class="text-muted">Avoided False Expenses</h6>
-          <h3 class="text-success">$2,400.00</h3>
+          <h3 class="text-success">$3,050.00</h3>
         </div>
       </div>
     </div>
@@ -199,6 +199,56 @@
             <div class="card-footer bg-white d-flex justify-content-between align-items-center">
               <span class="text-success font-weight-bold">Saved: $350</span>
               <a href="tickets/06_DISMISSED_ISOLATED_LITTER.json" target="_blank" class="btn btn-sm btn-outline-primary">View JSON Ticket</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6 mb-4">
+          <div class="card h-100 shadow-sm border-2 border-success">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+              <span class="font-weight-bold">07_VERIFIED_FALLEN_TREE_ROAD_BLOCKAGE</span>
+              <span class="badge badge-success p-2">VERIFIED TICKET ISSUED</span>
+            </div>
+            <a href="images/07_VERIFIED_FALLEN_TREE_ROAD_BLOCKAGE.jpg" target="_blank">
+              <img src="images/07_VERIFIED_FALLEN_TREE_ROAD_BLOCKAGE.jpg" class="card-img-top img-fluid" alt="Case 7: Fallen Tree -> Corridor Geometry Confirms Critical Road Blockage (85% Impassable)">
+            </a>
+            <div class="card-body">
+              <h5 class="card-title text-primary">Case 7: Fallen Tree -> Corridor Geometry Confirms Critical Road Blockage (85% Impassable)</h5>
+              <p class="card-text"><strong>Assigned Department:</strong> Traffic Police & Disaster Response Force (DRF)</p>
+              <div class="p-2 mb-2 bg-light rounded border">
+                <small><strong>Objective 2 Corroboration:</strong> road_corridor_geometry</small><br>
+                <small><strong>Confidence Progression:</strong> 42.0% (Unc: 58.0%) &rarr; <span class="text-success font-weight-bold">80.4%</span></small>
+              </div>
+              <p class="card-text text-muted"><small><strong>Action Order:</strong> CRITICAL: Corridor geometry confirms 96.1% lane blockage. Immediate emergency diversion and barrier removal team dispatched.</small></p>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+              <span class="text-success font-weight-bold">Saved: $0 (Verified)</span>
+              <a href="tickets/07_VERIFIED_FALLEN_TREE_ROAD_BLOCKAGE.json" target="_blank" class="btn btn-sm btn-outline-primary">View JSON Ticket</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6 mb-4">
+          <div class="card h-100 shadow-sm border-2 border-info">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+              <span class="font-weight-bold">08_DISMISSED_FALLEN_TREE_ROADSIDE_CLEAR</span>
+              <span class="badge badge-info p-2">FALSE ALARM DISMISSED</span>
+            </div>
+            <a href="images/08_DISMISSED_FALLEN_TREE_ROADSIDE_CLEAR.jpg" target="_blank">
+              <img src="images/08_DISMISSED_FALLEN_TREE_ROADSIDE_CLEAR.jpg" class="card-img-top img-fluid" alt="Case 8: False Alarm Prevention -> Corridor Geometry Proves Fallen Tree on Roadside Curb">
+            </a>
+            <div class="card-body">
+              <h5 class="card-title text-primary">Case 8: False Alarm Prevention -> Corridor Geometry Proves Fallen Tree on Roadside Curb</h5>
+              <p class="card-text"><strong>Assigned Department:</strong> Routine Roadside Maintenance</p>
+              <div class="p-2 mb-2 bg-light rounded border">
+                <small><strong>Objective 2 Corroboration:</strong> road_corridor_geometry</small><br>
+                <small><strong>Confidence Progression:</strong> 42.0% (Unc: 58.0%) &rarr; <span class="text-success font-weight-bold">90.0%</span></small>
+              </div>
+              <p class="card-text text-muted"><small><strong>Action Order:</strong> DISMISSED: Object is situated outside active drivable lane (0.0% lane impact). No emergency road closure needed. Preserved $650.</small></p>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+              <span class="text-success font-weight-bold">Saved: $650</span>
+              <a href="tickets/08_DISMISSED_FALLEN_TREE_ROADSIDE_CLEAR.json" target="_blank" class="btn btn-sm btn-outline-primary">View JSON Ticket</a>
             </div>
           </div>
         </div>

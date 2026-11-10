@@ -1,8 +1,8 @@
 {
   "ticket_header": {
     "system": "Urban Sentinel Autonomous Municipal Infrastructure Verification Engine",
-    "ticket_id": "INC-EA28A1CA",
-    "timestamp": "2026-11-10T15:23:44.441739",
+    "ticket_id": "INC-9FDFB8BC",
+    "timestamp": "2026-11-10T15:28:32.967364",
     "test_case": "04_DISMISSED_ROADSIDE_OBJECT"
   },
   "initial_perception": {

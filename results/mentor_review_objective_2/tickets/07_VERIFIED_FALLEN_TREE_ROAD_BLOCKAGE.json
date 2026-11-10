@@ -1,0 +1,47 @@
+{
+  "ticket_header": {
+    "system": "Urban Sentinel Autonomous Municipal Infrastructure Verification Engine",
+    "ticket_id": "INC-E4A47671",
+    "timestamp": "2026-11-10T15:28:34.250205",
+    "test_case": "07_VERIFIED_FALLEN_TREE_ROAD_BLOCKAGE"
+  },
+  "initial_perception": {
+    "sensor_modality": "Visual RGB (Open-Vocabulary VLM OWLv2 + BLIP)",
+    "scene_transcription": "A tree that is laying on the side of a road",
+    "defect_category": "ROAD_BLOCKAGE_HAZARD",
+    "defect_type": "CRITICAL_ROADWAY_BLOCKAGE_VERIFIED",
+    "initial_confidence": 0.42,
+    "initial_uncertainty": 0.58,
+    "bounding_box_coordinates": [
+      120.0,
+      310.0,
+      1150.0,
+      680.0
+    ]
+  },
+  "closed_loop_verification_policy": {
+    "operational_policy_zone": "ACTIVE_EVIDENCE_ACQUISITION",
+    "decision_rule": "Tri-Zone Epistemic Boundary (0.20 <= conf < 0.60 triggers active telemetry)",
+    "secondary_modality_queried": "road_corridor_geometry",
+    "sensor_telemetry_payload": {
+      "lane_corridor_overlap_pct": 96.1,
+      "blockage_status": "CRITICAL_ROAD_BLOCKAGE",
+      "spatial_bbox": [
+        120.0,
+        310.0,
+        1150.0,
+        680.0
+      ],
+      "corridor_lateral_span_px": 963.1999999999999
+    },
+    "joint_fused_confidence": 0.8044,
+    "joint_fused_uncertainty": 0.1956,
+    "verification_outcome": "VERIFIED_DISPATCH_ORDER"
+  },
+  "municipal_dispatch_work_order": {
+    "assigned_department": "Traffic Police & Disaster Response Force (DRF)",
+    "authorized_action_order": "CRITICAL: Corridor geometry confirms 96.1% lane blockage. Immediate emergency diversion and barrier removal team dispatched.",
+    "estimated_mobilization_cost_usd": 650.0,
+    "actual_budget_preserved_usd": 0.0
+  }
+}

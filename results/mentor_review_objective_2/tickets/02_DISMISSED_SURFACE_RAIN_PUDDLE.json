@@ -1,8 +1,8 @@
 {
   "ticket_header": {
     "system": "Urban Sentinel Autonomous Municipal Infrastructure Verification Engine",
-    "ticket_id": "INC-CCC9C38A",
-    "timestamp": "2026-11-10T15:23:43.380760",
+    "ticket_id": "INC-ECC98A09",
+    "timestamp": "2026-11-10T15:28:31.906521",
     "test_case": "02_DISMISSED_SURFACE_RAIN_PUDDLE"
   },
   "initial_perception": {
@@ -27,7 +27,7 @@
       "sensor_id": "IOT-PIPE-HYDRO-0428",
       "subterranean_depth_m": 1.8,
       "pipeline_material": "Ductile Iron Main (300mm)",
-      "acoustic_inference_latency_ms": 2.982,
+      "acoustic_inference_latency_ms": 3.307,
       "detected_acoustic_class": "normal_flow",
       "leak_emission_probability": 0.0677,
       "dominant_resonance_hz": 16.0

@@ -1,8 +1,8 @@
 {
   "ticket_header": {
     "system": "Urban Sentinel Autonomous Municipal Infrastructure Verification Engine",
-    "ticket_id": "INC-6A85D64A",
-    "timestamp": "2026-11-10T15:23:42.906860",
+    "ticket_id": "INC-FE17C3A2",
+    "timestamp": "2026-11-10T15:28:31.443963",
     "test_case": "01_VERIFIED_UNDERGROUND_PIPE_BURST"
   },
   "initial_perception": {
@@ -27,7 +27,7 @@
       "sensor_id": "IOT-PIPE-HYDRO-0428",
       "subterranean_depth_m": 1.8,
       "pipeline_material": "Ductile Iron Main (300mm)",
-      "acoustic_inference_latency_ms": 34.817,
+      "acoustic_inference_latency_ms": 35.725,
       "detected_acoustic_class": "leak",
       "leak_emission_probability": 0.9992,
       "dominant_resonance_hz": 120.0
