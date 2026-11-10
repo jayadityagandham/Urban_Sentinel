@@ -115,6 +115,16 @@ class CivicAnomalyEngine:
         self.waste_clusterer = WastePileClusterer(proximity_threshold=0.18, min_pile_items=2)
         self.blockage_analyzer = RoadBlockageAnalyzer()
 
+        # Warm-up GPU kernels so first live inference achieves instantaneous real-time speed
+        if self.device == "cuda":
+            dummy = np.zeros((320, 320, 3), dtype=np.uint8)
+            for m in [self.pothole_spec_model, self.rdd_model, self.manhole_model, self.waste_model]:
+                if m is not None:
+                    try:
+                        _ = m.predict(dummy, device=self.device, verbose=False)
+                    except Exception:
+                        pass
+
         print("[CivicAnomalyEngine] Ready. GPU acceleration enabled.\n")
 
     @staticmethod
