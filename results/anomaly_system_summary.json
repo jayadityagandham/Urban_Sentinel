@@ -1,0 +1,145 @@
+{
+  "timestamp": "2026-11-10T13:19:31.568707",
+  "demonstrations": [
+    {
+      "scenario": "Unified Road Surface Damage",
+      "image": "0004_jpg.rf.f92ab952cd8544f887caf35fcccbcd10.jpg",
+      "anomalies_count": 2,
+      "hazard_index": 68.9,
+      "visual_output": "scenario1_unified_road_damage_0004_jpg.rf.f92ab952cd8544f887caf35fcccbcd10.jpg"
+    },
+    {
+      "scenario": "Unified Road Surface Damage",
+      "image": "0040_jpg.rf.ce9dde51c6f4e3fdfb4ad43b0ab1a623.jpg",
+      "anomalies_count": 2,
+      "hazard_index": 79.2,
+      "visual_output": "scenario1_unified_road_damage_0040_jpg.rf.ce9dde51c6f4e3fdfb4ad43b0ab1a623.jpg"
+    },
+    {
+      "scenario": "Unified Road Surface Damage",
+      "image": "0041_jpg.rf.1f8a699096c7118149354819e27b8018.jpg",
+      "anomalies_count": 2,
+      "hazard_index": 70.4,
+      "visual_output": "scenario1_unified_road_damage_0041_jpg.rf.1f8a699096c7118149354819e27b8018.jpg"
+    },
+    {
+      "scenario": "Unified Road Surface Damage",
+      "image": "0081_jpg.rf.d1735a9bb243cb526d9e3e094531c94b.jpg",
+      "anomalies_count": 2,
+      "hazard_index": 73.9,
+      "visual_output": "scenario1_unified_road_damage_0081_jpg.rf.d1735a9bb243cb526d9e3e094531c94b.jpg"
+    },
+    {
+      "scenario": "Unified Road Surface Damage",
+      "image": "0096_jpg.rf.de125945c49ee744d62c17da76d4d68c.jpg",
+      "anomalies_count": 2,
+      "hazard_index": 79.3,
+      "visual_output": "scenario1_unified_road_damage_0096_jpg.rf.de125945c49ee744d62c17da76d4d68c.jpg"
+    },
+    {
+      "scenario": "Waste Accumulation & Pile Clustering",
+      "image": "metal1000_jpg.rf.f972491130c59d3bff7e97b22e8e2980.jpg",
+      "anomalies_count": 1,
+      "hazard_index": 100.0,
+      "visual_output": "scenario2_waste_pile_cluster_metal1000_jpg.rf.f972491130c59d3bff7e97b22e8e2980.jpg"
+    },
+    {
+      "scenario": "Waste Accumulation & Pile Clustering",
+      "image": "metal1005_jpg.rf.d736ab336e8fa92ce57727666e624259.jpg",
+      "anomalies_count": 1,
+      "hazard_index": 100.0,
+      "visual_output": "scenario2_waste_pile_cluster_metal1005_jpg.rf.d736ab336e8fa92ce57727666e624259.jpg"
+    },
+    {
+      "scenario": "Waste Accumulation & Pile Clustering",
+      "image": "metal100_jpg.rf.8605f3d87c15f6f37575fa2907d5bc6c.jpg",
+      "anomalies_count": 1,
+      "hazard_index": 100.0,
+      "visual_output": "scenario2_waste_pile_cluster_metal100_jpg.rf.8605f3d87c15f6f37575fa2907d5bc6c.jpg"
+    },
+    {
+      "scenario": "Waste Accumulation & Pile Clustering",
+      "image": "metal1014_jpeg.rf.7c66a5a281d17fde9891d5777c496391.jpg",
+      "anomalies_count": 1,
+      "hazard_index": 100.0,
+      "visual_output": "scenario2_waste_pile_cluster_metal1014_jpeg.rf.7c66a5a281d17fde9891d5777c496391.jpg"
+    },
+    {
+      "scenario": "Waste Accumulation & Pile Clustering",
+      "image": "metal1016_jpg.rf.e9045ffa8d93980005dca0adcce9f187.jpg",
+      "anomalies_count": 1,
+      "hazard_index": 100.0,
+      "visual_output": "scenario2_waste_pile_cluster_metal1016_jpg.rf.e9045ffa8d93980005dca0adcce9f187.jpg"
+    },
+    {
+      "scenario": "Road Blockage (Fallen Tree IN ROAD)",
+      "image": "scenario3a_fallen_tree_CRITICAL_BLOCKAGE.jpg",
+      "blockage_status": "CRITICAL_ROAD_BLOCKAGE",
+      "lane_obstruction": "75.0%",
+      "traffic_impact": "IMPASSABLE (EMERGENCY)",
+      "hazard_index": 90.0
+    },
+    {
+      "scenario": "Roadside Adjacent (Fallen Tree SIDEWALK)",
+      "image": "scenario3b_fallen_tree_ROADSIDE_ADJACENT.jpg",
+      "blockage_status": "PARTIAL_ROAD_BLOCKAGE",
+      "lane_obstruction": "12.0%",
+      "traffic_impact": "RESTRICTED (BOTTLE NECK)",
+      "hazard_index": 52.2
+    }
+  ],
+  "blockage_experiment": {
+    "case_3a_in_road": {
+      "object_label": "fallen tree obstacle",
+      "bbox": [
+        160.0,
+        396.8,
+        499.20000000000005,
+        524.8
+      ],
+      "confidence": 0.88,
+      "uncertainty": 0.12,
+      "on_road_fraction": 1.008,
+      "lane_blockage_pct": 75.0,
+      "blockage_status": "CRITICAL_ROAD_BLOCKAGE",
+      "traffic_impact": "IMPASSABLE (EMERGENCY)",
+      "urgency": "CRITICAL_EMERGENCY",
+      "hazard_score": 90.0,
+      "action_required": "CRITICAL: Road is 75.0% blocked by fallen tree obstacle! Traffic completely halted. Immediate Emergency Rapid Response required.",
+      "road_span_at_depth": [
+        93.3,
+        545.7
+      ],
+      "overlap_span": [
+        160.0,
+        499.2
+      ]
+    },
+    "case_3b_roadside": {
+      "object_label": "fallen tree roadside",
+      "bbox": [
+        12.8,
+        448.0,
+        128.0,
+        576.0
+      ],
+      "confidence": 0.84,
+      "uncertainty": 0.16,
+      "on_road_fraction": 0.343,
+      "lane_blockage_pct": 12.0,
+      "blockage_status": "PARTIAL_ROAD_BLOCKAGE",
+      "traffic_impact": "RESTRICTED (BOTTLE NECK)",
+      "urgency": "HIGH_PRIORITY",
+      "hazard_score": 52.2,
+      "action_required": "Partial road obstruction (12.0% lane width). Single-lane bottleneck. Dispatch Traffic Warden & Clearance Crew.",
+      "road_span_at_depth": [
+        67.3,
+        571.7
+      ],
+      "overlap_span": [
+        67.3,
+        128.0
+      ]
+    }
+  }
+}

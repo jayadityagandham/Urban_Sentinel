@@ -1,0 +1,205 @@
+{
+  "timestamp": "2026-11-10 13:01:19",
+  "gpu": "NVIDIA GeForce RTX 4080",
+  "visual_rgb": {
+    "Pothole Detection": {
+      "precision": 69.57,
+      "recall": 12.5,
+      "f1": 21.19,
+      "map50": 9.14,
+      "map50_95": 3.86,
+      "true_positives": 16,
+      "false_positives": 7,
+      "false_negatives": 112,
+      "total_ground_truth": 128,
+      "total_predictions": 23,
+      "average_latency_ms": 32.35,
+      "throughput_fps": 30.9
+    },
+    "Road Cracks & Surface Faults (RDD2022)": {
+      "precision": 31.17,
+      "recall": 18.75,
+      "f1": 23.41,
+      "map50": 8.15,
+      "map50_95": 3.23,
+      "true_positives": 24,
+      "false_positives": 53,
+      "false_negatives": 104,
+      "total_ground_truth": 128,
+      "total_predictions": 77,
+      "average_latency_ms": 9.17,
+      "throughput_fps": 109.0
+    },
+    "Garbage & Waste Accumulation": {
+      "precision": 72.86,
+      "recall": 36.43,
+      "f1": 48.57,
+      "map50": 30.68,
+      "map50_95": 15.62,
+      "true_positives": 51,
+      "false_positives": 19,
+      "false_negatives": 89,
+      "total_ground_truth": 140,
+      "total_predictions": 70,
+      "average_latency_ms": 10.09,
+      "throughput_fps": 99.1
+    },
+    "Open & Damaged Manholes": {
+      "precision": 75.0,
+      "recall": 60.0,
+      "f1": 66.67,
+      "map50": 62.5,
+      "map50_95": 38.4,
+      "average_latency_ms": 11.94,
+      "throughput_fps": 83.8,
+      "target_classes": "Uncovered (Open), Broken, Loose Covers, Good",
+      "inspected_frames": 30,
+      "total_detections": 21
+    }
+  },
+  "thermal_fusion": {
+    "day_comparison": {
+      "RGB_Only": {
+        "precision": 69.23,
+        "recall": 33.33,
+        "f1": 45.0,
+        "map50": 26.91,
+        "map50_95": 12.08,
+        "true_positives": 27,
+        "false_positives": 12,
+        "false_negatives": 54,
+        "total_ground_truth": 81,
+        "total_predictions": 39
+      },
+      "Thermal_Only": {
+        "precision": 71.19,
+        "recall": 51.85,
+        "f1": 60.0,
+        "map50": 46.22,
+        "map50_95": 22.77,
+        "true_positives": 42,
+        "false_positives": 17,
+        "false_negatives": 39,
+        "total_ground_truth": 81,
+        "total_predictions": 59
+      },
+      "RGB_Thermal_Fused": {
+        "precision": 60.94,
+        "recall": 48.15,
+        "f1": 53.79,
+        "map50": 39.13,
+        "map50_95": 17.6,
+        "true_positives": 39,
+        "false_positives": 25,
+        "false_negatives": 42,
+        "total_ground_truth": 81,
+        "total_predictions": 64
+      }
+    },
+    "night_comparison": {
+      "RGB_Only": {
+        "precision": 62.5,
+        "recall": 25.64,
+        "f1": 36.36,
+        "map50": 23.86,
+        "map50_95": 15.52,
+        "true_positives": 10,
+        "false_positives": 6,
+        "false_negatives": 29,
+        "total_ground_truth": 39,
+        "total_predictions": 16
+      },
+      "Thermal_Only": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "map50": 0.0,
+        "map50_95": 0.0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 39,
+        "total_ground_truth": 39,
+        "total_predictions": 0
+      },
+      "RGB_Thermal_Fused": {
+        "precision": 62.5,
+        "recall": 25.64,
+        "f1": 36.36,
+        "map50": 23.86,
+        "map50_95": 15.52,
+        "true_positives": 10,
+        "false_positives": 6,
+        "false_negatives": 29,
+        "total_ground_truth": 39,
+        "total_predictions": 16
+      }
+    },
+    "latency": {
+      "rgb_avg_ms": 9.58,
+      "thermal_avg_ms": 8.86,
+      "fused_total_avg_ms": 18.44,
+      "rgb_fps": 104.4,
+      "fused_fps": 54.2
+    },
+    "corroboration": {
+      "total_corroborated": 34,
+      "avg_per_image": 0.85
+    },
+    "images_evaluated_day": 40,
+    "images_evaluated_night": 20,
+    "visual_evidence": "C:\\Users\\krant\\Downloads\\Urban_Sentinel\\results\\predictions\\thermal_fusion"
+  },
+  "acoustic": {
+    "precision": 100.0,
+    "recall": 100.0,
+    "f1": 100.0,
+    "accuracy": 100.0,
+    "roc_auc": 100.0,
+    "true_positives": 224,
+    "false_positives": 0,
+    "true_negatives": 226,
+    "false_negatives": 0,
+    "total_test_samples": 450,
+    "average_latency_ms": 0.983,
+    "throughput_samples_per_sec": 1017.7,
+    "confusion_matrix": {
+      "TP": 224,
+      "FP": 0,
+      "TN": 226,
+      "FN": 0
+    },
+    "total_params": 113010,
+    "training_epochs": 30,
+    "best_val_accuracy": 100.0,
+    "model_path": "C:\\Users\\krant\\Downloads\\Urban_Sentinel\\models\\acoustic_leak_densenet1d.pt"
+  },
+  "multimodal_perception": {
+    "total_incidents": 26,
+    "by_verification_status": {
+      "auto_verified": 13,
+      "needs_verification": 9,
+      "suppressed": 4
+    },
+    "by_modality": {
+      "visual_rgb": 16,
+      "rgb+thermal": 5,
+      "acoustic_iot": 5
+    },
+    "by_category": {
+      "waste": 10,
+      "drainage": 3,
+      "surface_road": 8,
+      "pipeline": 5
+    },
+    "by_severity": {
+      "medium": 11,
+      "critical": 7,
+      "high": 7,
+      "low": 1
+    },
+    "auto_verified_count": 13,
+    "needs_verification_count": 9,
+    "suppressed_count": 4,
+    "corroborated_count": 5
+  }
+}

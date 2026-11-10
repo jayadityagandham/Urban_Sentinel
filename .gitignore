@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+env/
+.env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Large model weights (tracked via Git LFS or downloaded separately)
+# Uncomment below if you want to exclude model weights from the repo:
+# models/*.pt
+
+# Results (regeneratable)
+# results/predictions/

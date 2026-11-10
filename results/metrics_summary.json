@@ -1,0 +1,38 @@
+{
+  "Pothole_Specialist_YOLOv8": {
+    "model_name": "Pothole_Specialist_YOLOv8",
+    "hardware": "NVIDIA RTX A2000",
+    "device": "cuda",
+    "total_test_images": 60,
+    "total_ground_truth_instances": 128,
+    "total_predicted_instances": 23,
+    "precision_pct": 69.57,
+    "recall_pct": 12.5,
+    "f1_score_pct": 21.19,
+    "map50_pct": 9.14,
+    "map50_95_pct": 3.86,
+    "average_latency_ms": 22.59,
+    "throughput_fps": 44.3,
+    "true_positives": 16,
+    "false_positives": 7,
+    "false_negatives": 112
+  },
+  "RDD2022_Road_Damage_YOLOv8": {
+    "model_name": "RDD2022_Road_Damage_YOLOv8",
+    "hardware": "NVIDIA RTX A2000",
+    "device": "cuda",
+    "total_test_images": 60,
+    "total_ground_truth_instances": 128,
+    "total_predicted_instances": 68,
+    "precision_pct": 32.35,
+    "recall_pct": 17.19,
+    "f1_score_pct": 22.45,
+    "map50_pct": 0.0,
+    "map50_95_pct": 0.0,
+    "average_latency_ms": 13.86,
+    "throughput_fps": 72.1,
+    "true_positives": 22,
+    "false_positives": 46,
+    "false_negatives": 106
+  }
+}
