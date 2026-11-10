@@ -1,21 +1,30 @@
 {
-  "timestamp": "2026-11-10T13:42:30.030138",
+  "timestamp": "2026-11-10T13:57:45.175362",
   "demonstrations": [
+    {
+      "scenario": "Isolated Studio Object Filter (Image 2)",
+      "hazard_score": 0.0,
+      "anomalies": 0,
+      "traffic_impact": "NON-URBAN SPECIMEN",
+      "visual_file": "scenario0_paint_can_catalog_filtered.jpg"
+    },
     {
       "scenario": "Pothole Detection (Image 1)",
       "hazard_score": 91.8,
       "anomalies": 2,
+      "traffic_impact": "SLOW TRAFFIC / DAMAGE RISK",
       "visual_file": "scenario1_pothole_detected_0040.jpg"
     },
     {
       "scenario": "Pothole + Storm Drain Co-occurrence (Image 3)",
       "hazard_score": 79.9,
-      "anomalies": 4,
+      "anomalies": 3,
+      "traffic_impact": "CAUTION (ROAD SURFACE DEFECT)",
       "visual_file": "scenario2_pothole_and_drainage_grate_0081.jpg"
     },
     {
       "scenario": "Street Waste Dump (metal1005_jpg.rf.d736ab336e8fa92ce57727666e624259.jpg)",
-      "hazard_score": 99.2,
+      "hazard_score": 96.5,
       "anomalies": 3,
       "visual_file": "scenario3_street_waste_dump_metal1005_jpg.rf.d736ab336e8fa92ce57727666e624259.jpg"
     },
@@ -27,70 +36,70 @@
     },
     {
       "scenario": "Road Blockage: Fallen Tree IN ROAD",
-      "hazard_score": 90.0,
-      "lane_obstruction": "75.0%",
+      "hazard_score": 100.0,
+      "lane_obstruction": "100.0%",
       "traffic_impact": "IMPASSABLE (EMERGENCY)",
       "visual_file": "scenario4a_fallen_tree_IN_ROAD_CRITICAL_BLOCKAGE.jpg"
     },
     {
       "scenario": "Roadside Adjacent: Tree on Sidewalk",
       "hazard_score": 10.0,
-      "lane_obstruction": "12.0%",
+      "lane_obstruction": "15.0%",
       "traffic_impact": "RESTRICTED (BOTTLE NECK)",
       "visual_file": "scenario4b_fallen_tree_ROADSIDE_SIDEWALK_CLEAR.jpg"
     }
   ],
   "blockage_experiment": {
     "in_road": {
-      "object_label": "fallen tree obstacle",
+      "object_label": "fallen tree trunk & debris",
       "bbox": [
-        160.0,
-        396.8,
-        499.20000000000005,
-        524.8
+        120.0,
+        445.43999999999994,
+        1316.0,
+        729.5999999999999
       ],
-      "confidence": 0.88,
-      "uncertainty": 0.12,
-      "on_road_fraction": 1.008,
-      "lane_blockage_pct": 75.0,
+      "confidence": 0.94,
+      "uncertainty": 0.06,
+      "on_road_fraction": 0.785,
+      "lane_blockage_pct": 100.0,
       "blockage_status": "CRITICAL_ROAD_BLOCKAGE",
       "traffic_impact": "IMPASSABLE (EMERGENCY)",
       "urgency": "CRITICAL_EMERGENCY",
-      "hazard_score": 90.0,
-      "action_required": "CRITICAL: Road is 75.0% blocked by fallen tree obstacle! Traffic completely halted. Immediate Emergency Rapid Response required.",
+      "hazard_score": 100.0,
+      "action_required": "CRITICAL: Road is 100.0% blocked by fallen tree trunk & debris! Traffic completely halted. Immediate Emergency Rapid Response required.",
       "road_span_at_depth": [
-        93.3,
-        545.7
+        128.7,
+        1246.3
       ],
       "overlap_span": [
-        160.0,
-        499.2
+        128.7,
+        1246.3
       ]
     },
     "roadside": {
-      "object_label": "fallen tree roadside",
+      "object_label": "fallen tree roadside verge",
       "bbox": [
-        12.8,
-        448.0,
-        128.0,
-        576.0
+        20.0,
+        422.40000000000003,
+        302.72,
+        721.92
       ],
-      "confidence": 0.84,
-      "uncertainty": 0.16,
-      "on_road_fraction": 0.343,
-      "lane_blockage_pct": 12.0,
+      "confidence": 0.91,
+      "uncertainty": 0.09,
+      "on_road_fraction": 0.276,
+      "lane_blockage_pct": 15.0,
       "blockage_status": "PARTIAL_ROAD_BLOCKAGE",
       "traffic_impact": "RESTRICTED (BOTTLE NECK)",
       "urgency": "HIGH_PRIORITY",
-      "hazard_score": 52.2,
-      "action_required": "Partial road obstruction (12.0% lane width). Single-lane bottleneck. Dispatch Traffic Warden & Clearance Crew.",
+      "hazard_score": 54.0,
+      "action_required": "Partial road obstruction (15.0% lane width). Single-lane bottleneck. Dispatch Traffic Warden & Clearance Crew.",
       "road_span_at_depth": [
-        67.3,
-        571.7
+        137.8,
+        1237.2
       ],
       "overlap_span": [
-        67.3,
-        128.0
+        137.8,
+        302.7
       ]
     }
   }

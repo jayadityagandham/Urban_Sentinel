@@ -53,9 +53,14 @@ class AnomalyVisualizer:
 
         hazard = result.get("overall_scene_hazard", 0.0)
         anom_count = result.get("anomaly_count", 0)
+        is_studio = result.get("is_studio_image", False)
 
         # Hazard badge color
-        if hazard >= 75:
+        if is_studio:
+            badge_color = (60, 60, 60)   # Slate Neutral Gray
+            status_text = "CATALOG / STUDIO ITEM"
+            primary_dept = "No Action Required (Studio Catalog Specimen)"
+        elif hazard >= 75:
             badge_color = (0, 0, 220)    # Red
             status_text = "CRITICAL HAZARD"
         elif hazard >= 40:
@@ -85,11 +90,12 @@ class AnomalyVisualizer:
         )
 
         # Sub-stats line: anomalies count + latency + active department
-        primary_dept = "Routine Surveillance"
-        for a in result.get("anomalies", []):
-            if a.get("hazard_index", 0) >= 40:
-                primary_dept = a.get("department", primary_dept)
-                break
+        if not is_studio:
+            primary_dept = "Routine Surveillance"
+            for a in result.get("anomalies", []):
+                if a.get("hazard_index", 0) >= 30:
+                    primary_dept = a.get("department", primary_dept)
+                    break
 
         fps = result.get("fps", 0.0)
         lat = result.get("latency_ms", 0.0)
@@ -154,41 +160,41 @@ class AnomalyVisualizer:
 
             status = mh.get("status", "manhole")
             conf = mh["confidence"]
+            display_label = mh.get("display_label")
 
-            is_hazard = any(k in status.lower() for k in ["open", "uncovered", "broke", "lose"])
+            is_hazard = mh.get("is_hazard", any(k in status.lower() for k in ["open", "uncovered", "broke", "lose"]))
             color = self.COLOR_MANHOLE_OPEN if is_hazard else self.COLOR_MANHOLE_SECURED
 
             cv2.rectangle(img, (x1, y1), (x2, y2), (0, 0, 0), 4)
             cv2.rectangle(img, (x1, y1), (x2, y2), color, 2)
 
-            if is_hazard:
-                label = f"HAZARDOUS MANHOLE: {status.upper()} ({conf*100:.0f}%)"
-            else:
-                label = f"DRAINAGE / MANHOLE: {status.upper()} ({conf*100:.0f}%)"
+            label = display_label or (f"HAZARDOUS MANHOLE: {status.upper()} ({conf*100:.0f}%)" if is_hazard else f"DRAINAGE: {status.upper()} ({conf*100:.0f}%)")
 
-            (tw, th), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.46, 1)
+            (tw, th), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.44, 1)
             badge_y1 = max(78, y1 - 22)
             cv2.rectangle(img, (x1, badge_y1), (x1 + tw + 8, badge_y1 + th + 6), color, -1)
-            cv2.putText(img, label, (x1 + 4, badge_y1 + th + 1), cv2.FONT_HERSHEY_SIMPLEX, 0.46, (0, 0, 0) if not is_hazard else (255, 255, 255), 1, cv2.LINE_AA)
+            cv2.putText(img, label, (x1 + 4, badge_y1 + th + 1), cv2.FONT_HERSHEY_SIMPLEX, 0.44, (255, 255, 255) if is_hazard else (0, 0, 0), 1, cv2.LINE_AA)
 
         # 3. Draw Waste Accumulation Dumps / Piles
         for pile in result.get("waste_piles", []):
+            if pile.get("anomaly_type") == "ISOLATED_LITTER":
+                continue  # Suppress isolated litter from visual hazard banners
+
             x1, y1, x2, y2 = map(int, pile["envelope_bbox"])
             x1, y1 = max(0, x1), max(0, y1)
             x2, y2 = min(w - 1, x2), min(h - 1, y2)
 
             area_pct = pile["pile_area_pct"]
-            sev = pile["anomaly_type"]
             conf = pile["mean_confidence"]
 
             cv2.rectangle(img, (x1, y1), (x2, y2), (0, 0, 0), 4)
             cv2.rectangle(img, (x1, y1), (x2, y2), self.COLOR_WASTE_PILE, 2)
 
-            pile_label = f"WASTE ACCUMULATION PILE ({area_pct}% AREA) | {conf*100:.0f}%"
-            (tw, th), _ = cv2.getTextSize(pile_label, cv2.FONT_HERSHEY_SIMPLEX, 0.46, 1)
+            pile_label = f"WASTE ACCUMULATION DUMP ({area_pct}% AREA) | {conf*100:.0f}%"
+            (tw, th), _ = cv2.getTextSize(pile_label, cv2.FONT_HERSHEY_SIMPLEX, 0.44, 1)
             badge_y1 = max(78, y1 - 22)
             cv2.rectangle(img, (x1, badge_y1), (x1 + tw + 8, badge_y1 + th + 6), (0, 190, 230), -1)
-            cv2.putText(img, pile_label, (x1 + 4, badge_y1 + th + 1), cv2.FONT_HERSHEY_DUPLEX, 0.46, (0, 0, 0), 1, cv2.LINE_AA)
+            cv2.putText(img, pile_label, (x1 + 4, badge_y1 + th + 1), cv2.FONT_HERSHEY_DUPLEX, 0.44, (0, 0, 0), 1, cv2.LINE_AA)
 
         # 4. Draw Road Blockages / Obstructions (ONLY if genuine road obstruction)
         for b in result.get("blockage_assessments", []):

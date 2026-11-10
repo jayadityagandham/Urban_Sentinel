@@ -117,6 +117,79 @@ class CivicAnomalyEngine:
 
         print("[CivicAnomalyEngine] Ready. GPU acceleration enabled.\n")
 
+    @staticmethod
+    def _normalize_drainage_item(raw_label: str, conf: float) -> Dict[str, Any]:
+        """
+        Normalizes raw model class labels into standardized, publication-grade municipal asset descriptions.
+        """
+        low = raw_label.lower().strip()
+        if any(k in low for k in ["uncovered", "open"]):
+            return {
+                "title": "Open / Uncovered Manhole",
+                "defect_type": "open_manhole",
+                "display_label": f"UNCOVERED MANHOLE ({conf*100:.0f}%)",
+                "is_hazard": True,
+                "severity": "CRITICAL",
+                "hazard_index": round(90.0 + conf * 10.0, 1),
+                "department": "Hyderabad Metropolitan Water Supply & Sewerage Board (HMWSSB)",
+                "action": "EMERGENCY: Immediate cover replacement and safety barricading."
+            }
+        elif any(k in low for k in ["broke", "broken", "damaged"]):
+            return {
+                "title": "Damaged / Broken Manhole Structure",
+                "defect_type": "broken_manhole",
+                "display_label": f"BROKEN MANHOLE ({conf*100:.0f}%)",
+                "is_hazard": True,
+                "severity": "HIGH",
+                "hazard_index": round(75.0 + conf * 15.0, 1),
+                "department": "HMWSSB / Drainage Maintenance",
+                "action": "Priority structural repair and lid frame replacement."
+            }
+        elif any(k in low for k in ["lose", "loose"]):
+            return {
+                "title": "Loose / Displaced Manhole Cover",
+                "defect_type": "loose_manhole_cover",
+                "display_label": f"LOOSE COVER ({conf*100:.0f}%)",
+                "is_hazard": True,
+                "severity": "MEDIUM",
+                "hazard_index": round(65.0 + conf * 15.0, 1),
+                "department": "GHMC / PWD Road Maintenance",
+                "action": "Realign and secure displaced drainage cover flush with asphalt."
+            }
+        elif any(k in low for k in ["caditoia", "grate", "good"]):
+            return {
+                "title": "Storm Drain Grate (Road Gutter - Intact)",
+                "defect_type": "storm_drain_grate",
+                "display_label": f"STORM DRAIN GRATE: INTACT ({conf*100:.0f}%)",
+                "is_hazard": False,
+                "severity": "LOW",
+                "hazard_index": round(15.0 + conf * 5.0, 1),
+                "department": "Stormwater Drainage Dept",
+                "action": "Drainage grate verified intact. Record in municipal GIS asset inventory."
+            }
+        elif any(k in low for k in ["chiusino", "circle", "manhole"]):
+            return {
+                "title": "Manhole Cover (Secured)",
+                "defect_type": "manhole_cover_secured",
+                "display_label": f"MANHOLE COVER: SECURED ({conf*100:.0f}%)",
+                "is_hazard": False,
+                "severity": "LOW",
+                "hazard_index": round(10.0 + conf * 5.0, 1),
+                "department": "Municipal Assets & Sewerage",
+                "action": "Manhole asset verified secured. Routine surveillance log."
+            }
+        else:
+            return {
+                "title": f"Drainage Asset: {raw_label.title()}",
+                "defect_type": raw_label.lower(),
+                "display_label": f"DRAINAGE ASSET ({conf*100:.0f}%)",
+                "is_hazard": False,
+                "severity": "LOW",
+                "hazard_index": round(15.0 + conf * 5.0, 1),
+                "department": "Municipal Drainage Dept",
+                "action": "Asset logged for routine municipal maintenance."
+            }
+
     def _is_studio_image(self, img: np.ndarray) -> bool:
         """Checks if an image is a studio/isolated object image on white background."""
         gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
@@ -142,6 +215,26 @@ class CivicAnomalyEngine:
         img_h, img_w = img.shape[:2]
         is_studio = self._is_studio_image(img)
         t0 = time.perf_counter()
+
+        if is_studio:
+            latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+            return {
+                "image_shape": (img_h, img_w),
+                "is_studio_image": True,
+                "scene_classification": "STUDIO_CATALOG_SPECIMEN",
+                "anomalies": [],
+                "anomaly_count": 0,
+                "overall_scene_hazard": 0.0,
+                "hazard_status": "NO HAZARD DETECTED",
+                "road_damage": [],
+                "manhole_alerts": [],
+                "waste_piles": [],
+                "blockage_assessments": [],
+                "latency_ms": latency_ms,
+                "fps": round(1000.0 / latency_ms, 1) if latency_ms > 0 else 0.0,
+                "location": location or {"lat": 17.4435, "lng": 78.3482, "zone": "Hyderabad-West"},
+                "message": "Studio/catalog product image on plain backdrop. Zero civic or municipal hazard."
+            }
 
         anomalies = []
         road_damage_raw = []
@@ -210,98 +303,97 @@ class CivicAnomalyEngine:
         # ─────────────────────────────────────────────────────────────────────────
         # 2. DRAINAGE & MANHOLE STRUCTURES (Manhole covers + Storm drains)
         # ─────────────────────────────────────────────────────────────────────────
-        if self.manhole_model and not is_studio:
+        if self.manhole_model:
             res_mh = self.manhole_model.predict(img, conf=0.18, device=self.device, verbose=False)[0]
             if res_mh.boxes and len(res_mh.boxes) > 0:
                 for b in res_mh.boxes:
                     box = [round(float(c), 2) for c in b.xyxy[0].cpu().numpy().tolist()]
                     conf = float(b.conf[0])
-                    status = self.manhole_model.names.get(int(b.cls[0]), "manhole")
+                    raw_name = self.manhole_model.names.get(int(b.cls[0]), "manhole")
+                    norm = self._normalize_drainage_item(raw_name, conf)
                     manhole_raw.append({
                         "bbox": box,
-                        "status": status,
-                        "confidence": round(conf, 4)
+                        "status": norm["defect_type"],
+                        "confidence": round(conf, 4),
+                        "norm": norm
                     })
 
-        if self.tombini_model and not is_studio:
+        if self.tombini_model:
             res_tb = self.tombini_model.predict(img, conf=0.18, device=self.device, verbose=False)[0]
             if res_tb.boxes and len(res_tb.boxes) > 0:
                 for b in res_tb.boxes:
                     box = [round(float(c), 2) for c in b.xyxy[0].cpu().numpy().tolist()]
                     conf = float(b.conf[0])
                     tb_name = self.tombini_model.names.get(int(b.cls[0]), "")
-                    status = "storm_drain_grate" if "caditoia" in tb_name.lower() else "manhole_cover"
+                    norm = self._normalize_drainage_item(tb_name, conf)
                     manhole_raw.append({
                         "bbox": box,
-                        "status": status,
-                        "confidence": round(conf, 4)
+                        "status": norm["defect_type"],
+                        "confidence": round(conf, 4),
+                        "norm": norm
                     })
 
         # Merge overlapping manhole/drainage boxes
         manholes = merge_overlapping_boxes(manhole_raw, iou_thresh=0.35)
 
         for mh in manholes:
-            status = mh["status"]
-            conf = mh["confidence"]
-            is_hazard = any(k in status.lower() for k in ["open", "uncovered", "broke", "lose"])
-
-            if is_hazard:
-                hazard = round(88.0 + conf * 12.0, 1)
-                severity = "CRITICAL"
-                action = "EMERGENCY: Immediate cover replacement and safety barricading."
-                dept = "Hyderabad Metropolitan Water Supply & Sewerage Board (HMWSSB)"
-            else:
-                hazard = round(15.0 + conf * 10.0, 1)
-                severity = "LOW"
-                action = "Drainage structure secured. Record for routine maintenance log."
-                dept = "Drainage & Sewerage Maintenance"
+            norm = mh.get("norm") or self._normalize_drainage_item(mh["status"], mh["confidence"])
+            mh["status"] = norm["defect_type"]
+            mh["display_label"] = norm["display_label"]
+            mh["is_hazard"] = norm["is_hazard"]
 
             anomalies.append({
                 "anomaly_id": f"DRAIN-{len(anomalies)+1:02d}",
                 "category": "DRAINAGE_INFRASTRUCTURE",
-                "title": f"Drainage Asset: {status.upper()}",
-                "defect_type": status,
+                "title": norm["title"],
+                "defect_type": norm["defect_type"],
+                "display_label": norm["display_label"],
                 "bbox": mh["bbox"],
-                "confidence": conf,
-                "uncertainty": round(1.0 - conf, 4),
-                "severity": severity,
-                "hazard_index": hazard,
-                "verification_status": "AUTO_VERIFIED" if conf >= 0.65 else "NEEDS_CORROBORATION",
-                "department": dept,
-                "action": action
+                "confidence": mh["confidence"],
+                "uncertainty": round(1.0 - mh["confidence"], 4),
+                "severity": norm["severity"],
+                "hazard_index": norm["hazard_index"],
+                "verification_status": "AUTO_VERIFIED" if mh["confidence"] >= 0.65 else "NEEDS_CORROBORATION",
+                "department": norm["department"],
+                "action": norm["action"]
             })
 
         # ─────────────────────────────────────────────────────────────────────────
         # 3. WASTE ACCUMULATION & DUMPS (Only for real street scenes)
         # ─────────────────────────────────────────────────────────────────────────
         waste_piles = []
-        if self.waste_model and not is_studio:
-            res_w = self.waste_model.predict(img, conf=0.20, device=self.device, verbose=False)[0]
+        if self.waste_model:
+            res_w = self.waste_model.predict(img, conf=0.30, device=self.device, verbose=False)[0]
             if res_w.boxes and len(res_w.boxes) > 0:
                 for b in res_w.boxes:
                     cls_name = self.waste_model.names.get(int(b.cls[0]), "")
                     if "waste" in cls_name.lower():
                         box = [round(float(c), 2) for c in b.xyxy[0].cpu().numpy().tolist()]
                         conf = float(b.conf[0])
-                        waste_raw.append({"bbox": box, "confidence": conf, "class_name": "waste_dump"})
+                        # Filter out tree leaves / sky false positives (waste sits on ground/curb, y2 > 0.25 * img_h)
+                        if box[3] > img_h * 0.25:
+                            waste_raw.append({"bbox": box, "confidence": conf, "class_name": "waste_dump"})
 
             # Cluster and create waste pile envelopes
-            waste_piles = self.waste_clusterer.cluster_waste_items(waste_raw, (img_h, img_w))
-            for pile in waste_piles:
-                anomalies.append({
-                    "anomaly_id": f"WASTE-{len(anomalies)+1:02d}",
-                    "category": "WASTE_ACCUMULATION_DUMP",
-                    "title": f"Municipal Waste Dump ({pile['pile_area_pct']}% Area Coverage)",
-                    "defect_type": "waste_dump",
-                    "bbox": pile["envelope_bbox"],
-                    "confidence": pile["mean_confidence"],
-                    "uncertainty": pile["uncertainty"],
-                    "severity": "CRITICAL" if pile["pile_area_pct"] >= 15.0 else "HIGH",
-                    "hazard_index": pile["hazard_score"],
-                    "verification_status": "AUTO_VERIFIED" if pile["mean_confidence"] >= 0.70 else "NEEDS_CORROBORATION",
-                    "department": "Solid Waste Management (SWM) Division",
-                    "action": pile["action_required"]
-                })
+            if waste_raw:
+                waste_piles = self.waste_clusterer.cluster_waste_items(waste_raw, (img_h, img_w))
+                for pile in waste_piles:
+                    # Distinguish isolated litter from true municipal accumulation dumps
+                    if pile["anomaly_type"] != "ISOLATED_LITTER":
+                        anomalies.append({
+                            "anomaly_id": f"WASTE-{len(anomalies)+1:02d}",
+                            "category": "WASTE_ACCUMULATION_DUMP",
+                            "title": f"Municipal Waste Dump ({pile['pile_area_pct']}% Area Coverage)",
+                            "defect_type": "waste_dump",
+                            "bbox": pile["envelope_bbox"],
+                            "confidence": pile["mean_confidence"],
+                            "uncertainty": pile["uncertainty"],
+                            "severity": "CRITICAL" if pile["pile_area_pct"] >= 15.0 else "HIGH",
+                            "hazard_index": pile["hazard_score"],
+                            "verification_status": "AUTO_VERIFIED" if pile["mean_confidence"] >= 0.70 else "NEEDS_CORROBORATION",
+                            "department": "Solid Waste Management (SWM) Division",
+                            "action": pile["action_required"]
+                        })
 
         # ─────────────────────────────────────────────────────────────────────────
         # 4. ROAD OBSTRUCTION & BLOCKAGE (Fallen Trees, Debris)
