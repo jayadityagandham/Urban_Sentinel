@@ -1,0 +1,31 @@
+{
+  "ticket_header": {
+    "system": "Urban Sentinel Autonomous Municipal Infrastructure Verification Engine",
+    "ticket_id": "INC-DA04FA2F",
+    "timestamp": "2026-11-10T15:54:24.549263",
+    "source_image": "treefallenonroad.jpg"
+  },
+  "initial_perception": {
+    "sensor_modality": "Visual RGB (Open-Vocabulary VLM OWLv2 + BLIP)",
+    "scene_transcription": "A fallen tree lies on the side of a road",
+    "defect_category": "ROAD_SURFACE_FAILURE",
+    "defect_type": "pothole",
+    "initial_confidence": 0.3156,
+    "initial_uncertainty": 0.6844
+  },
+  "closed_loop_verification_policy": {
+    "operational_policy_zone": "ACTIVE_EVIDENCE_ACQUISITION",
+    "secondary_modality_queried": "spatial_consistency_filter",
+    "sensor_telemetry_payload": {
+      "status": "corroborated_by_temporal_stability"
+    },
+    "joint_fused_confidence": 0.6656,
+    "joint_fused_uncertainty": 0.3344,
+    "verification_outcome": "VERIFIED_DISPATCH_ORDER"
+  },
+  "municipal_dispatch_work_order": {
+    "assigned_department": "GHMC / PWD Road Maintenance Division",
+    "authorized_action_order": "Corroborated by spatial consistency filter. Dispatching repair ticket.",
+    "actual_budget_preserved_usd": 0.0
+  }
+}

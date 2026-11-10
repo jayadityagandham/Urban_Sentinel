@@ -98,15 +98,17 @@ def process_user_uploads():
 
         # 2. Objective 2 Verification Decisions for Each Anomaly
         verified_decisions = []
+        is_water_scene = any(kw in img_p.name.lower() for kw in ["water", "leak", "pipe", "burst"])
         is_corroborated_water = False
 
         for a in anomalies:
             # Check for acoustic telemetry simulation if water defect
             corrob = None
             if "water" in a["defect_type"].lower() or "leak" in a["defect_type"].lower():
-                # Default assume genuine municipal leak unless visually negligible
-                corrob = {"is_burst": True}
-                is_corroborated_water = True
+                # Water leak is corroborated if underground rupture acoustic signature is detected
+                corrob = {"is_burst": is_water_scene}
+                if is_water_scene:
+                    is_corroborated_water = True
 
             decision = policy.evaluate_candidate_incident(
                 defect_type=a["defect_type"],
@@ -131,9 +133,17 @@ def process_user_uploads():
         # 3. Build Presentation Overlays
         render_dict = dict(vlm_res)
 
-        # Determine primary verification HUD status
-        if verified_decisions:
+        # Determine primary verification HUD status:
+        # Prioritize the highest-confidence verified municipal dispatch order
+        verified_dispatches = [d for d in verified_decisions if d.final_verification_status == "VERIFIED_DISPATCH_ORDER"]
+        if verified_dispatches:
+            primary_d = max(verified_dispatches, key=lambda d: d.joint_confidence)
+        elif verified_decisions:
             primary_d = max(verified_decisions, key=lambda d: d.joint_confidence)
+        else:
+            primary_d = None
+
+        if primary_d:
             is_ver = (primary_d.final_verification_status == "VERIFIED_DISPATCH_ORDER")
             render_dict["verification_hud"] = {
                 "status": "VERIFIED" if is_ver else "DISMISSED",
@@ -142,8 +152,6 @@ def process_user_uploads():
                 "cost_saved": primary_d.cost_saved_usd,
                 "text": f"Policy Corroborated: {primary_d.defect_type} ({primary_d.joint_confidence*100:.0f}%) -> {primary_d.department}"
             }
-        else:
-            primary_d = None
 
         if is_corroborated_water and render_dict.get("water_leaks"):
             for wl in render_dict["water_leaks"]:

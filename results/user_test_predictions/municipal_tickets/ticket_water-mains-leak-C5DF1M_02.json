@@ -1,0 +1,31 @@
+{
+  "ticket_header": {
+    "system": "Urban Sentinel Autonomous Municipal Infrastructure Verification Engine",
+    "ticket_id": "INC-0F6CAB66",
+    "timestamp": "2026-11-10T15:54:25.450883",
+    "source_image": "water-mains-leak-C5DF1M.jpg"
+  },
+  "initial_perception": {
+    "sensor_modality": "Visual RGB (Open-Vocabulary VLM OWLv2 + BLIP)",
+    "scene_transcription": "A dog drinking water from a fountain on a street in london, england - stock image",
+    "defect_category": "DRAINAGE_INFRASTRUCTURE",
+    "defect_type": "open_manhole",
+    "initial_confidence": 0.2114,
+    "initial_uncertainty": 0.7886
+  },
+  "closed_loop_verification_policy": {
+    "operational_policy_zone": "ACTIVE_EVIDENCE_ACQUISITION",
+    "secondary_modality_queried": "spatial_consistency_filter",
+    "sensor_telemetry_payload": {
+      "status": "corroborated_by_temporal_stability"
+    },
+    "joint_fused_confidence": 0.5614,
+    "joint_fused_uncertainty": 0.4386,
+    "verification_outcome": "VERIFIED_DISPATCH_ORDER"
+  },
+  "municipal_dispatch_work_order": {
+    "assigned_department": "HMWSSB Sewerage & Drainage Board",
+    "authorized_action_order": "Corroborated by spatial consistency filter. Dispatching repair ticket.",
+    "actual_budget_preserved_usd": 0.0
+  }
+}

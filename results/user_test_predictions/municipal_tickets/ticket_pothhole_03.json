@@ -1,0 +1,39 @@
+{
+  "ticket_header": {
+    "system": "Urban Sentinel Autonomous Municipal Infrastructure Verification Engine",
+    "ticket_id": "INC-3DEC3450",
+    "timestamp": "2026-11-10T15:54:23.560880",
+    "source_image": "pothhole.JPG"
+  },
+  "initial_perception": {
+    "sensor_modality": "Visual RGB (Open-Vocabulary VLM OWLv2 + BLIP)",
+    "scene_transcription": "A pothole in the road",
+    "defect_category": "ROAD_BLOCKAGE_HAZARD",
+    "defect_type": "CRITICAL_ROADWAY_BLOCKAGE_VERIFIED",
+    "initial_confidence": 0.2939,
+    "initial_uncertainty": 0.7061
+  },
+  "closed_loop_verification_policy": {
+    "operational_policy_zone": "ACTIVE_EVIDENCE_ACQUISITION",
+    "secondary_modality_queried": "road_corridor_geometry",
+    "sensor_telemetry_payload": {
+      "lane_corridor_overlap_pct": 100.0,
+      "blockage_status": "CRITICAL_ROAD_BLOCKAGE",
+      "spatial_bbox": [
+        2.52,
+        3.79,
+        330.0,
+        246.68
+      ],
+      "corridor_lateral_span_px": 230.99999999999997
+    },
+    "joint_fused_confidence": 0.6939,
+    "joint_fused_uncertainty": 0.3061,
+    "verification_outcome": "VERIFIED_DISPATCH_ORDER"
+  },
+  "municipal_dispatch_work_order": {
+    "assigned_department": "Traffic Police & Disaster Response Force (DRF)",
+    "authorized_action_order": "CRITICAL: Corridor geometry confirms 100.0% lane blockage. Immediate emergency diversion and barrier removal team dispatched.",
+    "actual_budget_preserved_usd": 0.0
+  }
+}

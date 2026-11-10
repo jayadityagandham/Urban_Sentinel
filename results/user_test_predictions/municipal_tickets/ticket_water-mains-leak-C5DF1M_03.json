@@ -1,0 +1,37 @@
+{
+  "ticket_header": {
+    "system": "Urban Sentinel Autonomous Municipal Infrastructure Verification Engine",
+    "ticket_id": "INC-28198166",
+    "timestamp": "2026-11-10T15:54:25.450883",
+    "source_image": "water-mains-leak-C5DF1M.jpg"
+  },
+  "initial_perception": {
+    "sensor_modality": "Visual RGB (Open-Vocabulary VLM OWLv2 + BLIP)",
+    "scene_transcription": "A dog drinking water from a fountain on a street in london, england - stock image",
+    "defect_category": "WATER_INFRASTRUCTURE_RUPTURE",
+    "defect_type": "UNDERGROUND_WATER_MAIN_BURST",
+    "initial_confidence": 0.2021,
+    "initial_uncertainty": 0.7979
+  },
+  "closed_loop_verification_policy": {
+    "operational_policy_zone": "ACTIVE_EVIDENCE_ACQUISITION",
+    "secondary_modality_queried": "subterranean_acoustic_1d_densenet",
+    "sensor_telemetry_payload": {
+      "sensor_id": "IOT-PIPE-HYDRO-0428",
+      "subterranean_depth_m": 1.8,
+      "pipeline_material": "Ductile Iron Main (300mm)",
+      "acoustic_inference_latency_ms": 3.862,
+      "detected_acoustic_class": "leak",
+      "leak_emission_probability": 0.9992,
+      "dominant_resonance_hz": 120.0
+    },
+    "joint_fused_confidence": 0.9994,
+    "joint_fused_uncertainty": 0.0006,
+    "verification_outcome": "VERIFIED_DISPATCH_ORDER"
+  },
+  "municipal_dispatch_work_order": {
+    "assigned_department": "HMWSSB Emergency Water Transmission Division",
+    "authorized_action_order": "EMERGENCY DISPATCH: Subterranean acoustic sensor confirmed active 120Hz/240Hz pipeline rupture. Isolate sector valve V-12 and deploy excavation team.",
+    "actual_budget_preserved_usd": 0.0
+  }
+}

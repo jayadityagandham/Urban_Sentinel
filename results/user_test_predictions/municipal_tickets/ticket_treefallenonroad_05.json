@@ -1,0 +1,37 @@
+{
+  "ticket_header": {
+    "system": "Urban Sentinel Autonomous Municipal Infrastructure Verification Engine",
+    "ticket_id": "INC-E2A88A51",
+    "timestamp": "2026-11-10T15:54:24.596107",
+    "source_image": "treefallenonroad.jpg"
+  },
+  "initial_perception": {
+    "sensor_modality": "Visual RGB (Open-Vocabulary VLM OWLv2 + BLIP)",
+    "scene_transcription": "A fallen tree lies on the side of a road",
+    "defect_category": "WATER_INFRASTRUCTURE_RUPTURE",
+    "defect_type": "SURFACE_RAIN_PUDDLE",
+    "initial_confidence": 0.2665,
+    "initial_uncertainty": 0.7335
+  },
+  "closed_loop_verification_policy": {
+    "operational_policy_zone": "ACTIVE_EVIDENCE_ACQUISITION",
+    "secondary_modality_queried": "subterranean_acoustic_1d_densenet",
+    "sensor_telemetry_payload": {
+      "sensor_id": "IOT-PIPE-HYDRO-0428",
+      "subterranean_depth_m": 1.8,
+      "pipeline_material": "Ductile Iron Main (300mm)",
+      "acoustic_inference_latency_ms": 5.572,
+      "detected_acoustic_class": "normal_flow",
+      "leak_emission_probability": 0.0677,
+      "dominant_resonance_hz": 16.0
+    },
+    "joint_fused_confidence": 0.9323,
+    "joint_fused_uncertainty": 0.0677,
+    "verification_outcome": "DISMISSED_FALSE_ALARM"
+  },
+  "municipal_dispatch_work_order": {
+    "assigned_department": "Stormwater Runoff Audit",
+    "authorized_action_order": "DISMISSED: Acoustic telemetry shows normal laminar flow. Visual water is harmless surface runoff. Preserved $1400 in excavation costs.",
+    "actual_budget_preserved_usd": 1400.0
+  }
+}
