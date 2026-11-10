@@ -1,0 +1,40 @@
+{
+  "ticket_header": {
+    "system": "Urban Sentinel Autonomous Municipal Infrastructure Verification Engine",
+    "ticket_id": "INC-E4715D98",
+    "timestamp": "2026-11-10T15:23:45.385922",
+    "test_case": "06_DISMISSED_ISOLATED_LITTER"
+  },
+  "initial_perception": {
+    "sensor_modality": "Visual RGB (Open-Vocabulary VLM OWLv2 + BLIP)",
+    "scene_transcription": "A pile of trash on the side of a street",
+    "defect_category": "WASTE_ACCUMULATION_DUMP",
+    "defect_type": "ISOLATED_LITTER_NON_HAZARD",
+    "initial_confidence": 0.42,
+    "initial_uncertainty": 0.58,
+    "bounding_box_coordinates": [
+      510.0,
+      283.0,
+      640.0,
+      334.0
+    ]
+  },
+  "closed_loop_verification_policy": {
+    "operational_policy_zone": "ACTIVE_EVIDENCE_ACQUISITION",
+    "decision_rule": "Tri-Zone Epistemic Boundary (0.20 <= conf < 0.60 triggers active telemetry)",
+    "secondary_modality_queried": "spatial_waste_clustering",
+    "sensor_telemetry_payload": {
+      "waste_spatial_area_pct": 0.63,
+      "clustering_classification": "ISOLATED_LITTER"
+    },
+    "joint_fused_confidence": 0.88,
+    "joint_fused_uncertainty": 0.12,
+    "verification_outcome": "DISMISSED_FALSE_ALARM"
+  },
+  "municipal_dispatch_work_order": {
+    "assigned_department": "Street Sweeping Schedule",
+    "authorized_action_order": "DISMISSED: Isolated litter (0.63% area). Suppressed heavy compactor dispatch. Added to routine morning sweeping. Preserved $350.",
+    "estimated_mobilization_cost_usd": 350.0,
+    "actual_budget_preserved_usd": 350.0
+  }
+}

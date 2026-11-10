@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Sentinel - Objective 2 Verification Audit Dashboard</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body { background-color: #f8f9fa; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .badge-success { background-color: #28a745; }
+    .badge-info { background-color: #17a2b8; }
+    .border-success { border-color: #28a745 !important; }
+    .border-info { border-color: #17a2b8 !important; }
+    .card-img-top { height: 260px; object-fit: cover; cursor: pointer; }
+    .header-box { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 25px 0; }
+  </style>
+</head>
+<body>
+  <div class="header-box mb-4 shadow">
+    <div class="container">
+      <h2>Urban Sentinel: Objective 2 Autonomous Incident Verification</h2>
+      <p class="lead mb-0">Closed-Loop "Verification-Before-Action" Policy Dashboard | Hardware: NVIDIA RTX 4080</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="row mb-4">
+      <div class="col-md-3">
+        <div class="card text-center bg-white shadow-sm p-3">
+          <h6 class="text-muted">Total Test Scenarios</h6>
+          <h3 class="text-primary">6</h3>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-center bg-white shadow-sm p-3">
+          <h6 class="text-muted">Verified Tickets Issued</h6>
+          <h3 class="text-success">3</h3>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-center bg-white shadow-sm p-3">
+          <h6 class="text-muted">False Alarms Dismissed</h6>
+          <h3 class="text-info">3</h3>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-center bg-white shadow-sm p-3">
+          <h6 class="text-muted">Avoided False Expenses</h6>
+          <h3 class="text-success">$2,400.00</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      
+        <div class="col-md-6 mb-4">
+          <div class="card h-100 shadow-sm border-2 border-success">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+              <span class="font-weight-bold">01_VERIFIED_UNDERGROUND_PIPE_BURST</span>
+              <span class="badge badge-success p-2">VERIFIED TICKET ISSUED</span>
+            </div>
+            <a href="images/01_VERIFIED_UNDERGROUND_PIPE_BURST.jpg" target="_blank">
+              <img src="images/01_VERIFIED_UNDERGROUND_PIPE_BURST.jpg" class="card-img-top img-fluid" alt="Case 1: Surface Water Leakage -> Acoustic Telemetry Confirms Pipe Rupture">
+            </a>
+            <div class="card-body">
+              <h5 class="card-title text-primary">Case 1: Surface Water Leakage -> Acoustic Telemetry Confirms Pipe Rupture</h5>
+              <p class="card-text"><strong>Assigned Department:</strong> HMWSSB Emergency Water Transmission Division</p>
+              <div class="p-2 mb-2 bg-light rounded border">
+                <small><strong>Objective 2 Corroboration:</strong> subterranean_acoustic_1d_densenet</small><br>
+                <small><strong>Confidence Progression:</strong> 45.3% (Unc: 54.7%) &rarr; <span class="text-success font-weight-bold">100.0%</span></small>
+              </div>
+              <p class="card-text text-muted"><small><strong>Action Order:</strong> EMERGENCY DISPATCH: Subterranean acoustic sensor confirmed active 120Hz/240Hz pipeline rupture. Isolate sector valve V-12 and deploy excavation team.</small></p>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+              <span class="text-success font-weight-bold">Saved: $0 (Verified)</span>
+              <a href="tickets/01_VERIFIED_UNDERGROUND_PIPE_BURST.json" target="_blank" class="btn btn-sm btn-outline-primary">View JSON Ticket</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6 mb-4">
+          <div class="card h-100 shadow-sm border-2 border-info">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+              <span class="font-weight-bold">02_DISMISSED_SURFACE_RAIN_PUDDLE</span>
+              <span class="badge badge-info p-2">FALSE ALARM DISMISSED</span>
+            </div>
+            <a href="images/02_DISMISSED_SURFACE_RAIN_PUDDLE.jpg" target="_blank">
+              <img src="images/02_DISMISSED_SURFACE_RAIN_PUDDLE.jpg" class="card-img-top img-fluid" alt="Case 2: False Alarm Prevention -> Acoustic Telemetry Proves Benign Rain Puddle">
+            </a>
+            <div class="card-body">
+              <h5 class="card-title text-primary">Case 2: False Alarm Prevention -> Acoustic Telemetry Proves Benign Rain Puddle</h5>
+              <p class="card-text"><strong>Assigned Department:</strong> Stormwater Runoff Audit</p>
+              <div class="p-2 mb-2 bg-light rounded border">
+                <small><strong>Objective 2 Corroboration:</strong> subterranean_acoustic_1d_densenet</small><br>
+                <small><strong>Confidence Progression:</strong> 45.3% (Unc: 54.7%) &rarr; <span class="text-success font-weight-bold">93.2%</span></small>
+              </div>
+              <p class="card-text text-muted"><small><strong>Action Order:</strong> DISMISSED: Acoustic telemetry shows normal laminar flow. Visual water is harmless surface runoff. Preserved $1400 in excavation costs.</small></p>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+              <span class="text-success font-weight-bold">Saved: $1400</span>
+              <a href="tickets/02_DISMISSED_SURFACE_RAIN_PUDDLE.json" target="_blank" class="btn btn-sm btn-outline-primary">View JSON Ticket</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6 mb-4">
+          <div class="card h-100 shadow-sm border-2 border-success">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+              <span class="font-weight-bold">03_VERIFIED_CRITICAL_ROAD_BLOCKAGE</span>
+              <span class="badge badge-success p-2">VERIFIED TICKET ISSUED</span>
+            </div>
+            <a href="images/03_VERIFIED_CRITICAL_ROAD_BLOCKAGE.jpg" target="_blank">
+              <img src="images/03_VERIFIED_CRITICAL_ROAD_BLOCKAGE.jpg" class="card-img-top img-fluid" alt="Case 3: Construction Barrier -> Corridor Geometry Confirms Drivable Lane Blockage">
+            </a>
+            <div class="card-body">
+              <h5 class="card-title text-primary">Case 3: Construction Barrier -> Corridor Geometry Confirms Drivable Lane Blockage</h5>
+              <p class="card-text"><strong>Assigned Department:</strong> Traffic Police & Disaster Response Force (DRF)</p>
+              <div class="p-2 mb-2 bg-light rounded border">
+                <small><strong>Objective 2 Corroboration:</strong> road_corridor_geometry</small><br>
+                <small><strong>Confidence Progression:</strong> 42.0% (Unc: 58.0%) &rarr; <span class="text-success font-weight-bold">61.7%</span></small>
+              </div>
+              <p class="card-text text-muted"><small><strong>Action Order:</strong> CRITICAL: Corridor geometry confirms 49.2% lane blockage. Immediate emergency diversion and barrier removal team dispatched.</small></p>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+              <span class="text-success font-weight-bold">Saved: $0 (Verified)</span>
+              <a href="tickets/03_VERIFIED_CRITICAL_ROAD_BLOCKAGE.json" target="_blank" class="btn btn-sm btn-outline-primary">View JSON Ticket</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6 mb-4">
+          <div class="card h-100 shadow-sm border-2 border-info">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+              <span class="font-weight-bold">04_DISMISSED_ROADSIDE_OBJECT</span>
+              <span class="badge badge-info p-2">FALSE ALARM DISMISSED</span>
+            </div>
+            <a href="images/04_DISMISSED_ROADSIDE_OBJECT.jpg" target="_blank">
+              <img src="images/04_DISMISSED_ROADSIDE_OBJECT.jpg" class="card-img-top img-fluid" alt="Case 4: False Alarm Prevention -> Corridor Geometry Proves Curb Object Non-Blocking">
+            </a>
+            <div class="card-body">
+              <h5 class="card-title text-primary">Case 4: False Alarm Prevention -> Corridor Geometry Proves Curb Object Non-Blocking</h5>
+              <p class="card-text"><strong>Assigned Department:</strong> Routine Roadside Maintenance</p>
+              <div class="p-2 mb-2 bg-light rounded border">
+                <small><strong>Objective 2 Corroboration:</strong> road_corridor_geometry</small><br>
+                <small><strong>Confidence Progression:</strong> 42.0% (Unc: 58.0%) &rarr; <span class="text-success font-weight-bold">90.0%</span></small>
+              </div>
+              <p class="card-text text-muted"><small><strong>Action Order:</strong> DISMISSED: Object is situated outside active drivable lane (12.5% lane impact). No emergency road closure needed. Preserved $650.</small></p>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+              <span class="text-success font-weight-bold">Saved: $650</span>
+              <a href="tickets/04_DISMISSED_ROADSIDE_OBJECT.json" target="_blank" class="btn btn-sm btn-outline-primary">View JSON Ticket</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6 mb-4">
+          <div class="card h-100 shadow-sm border-2 border-success">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+              <span class="font-weight-bold">05_VERIFIED_MASSIVE_WASTE_DUMP</span>
+              <span class="badge badge-success p-2">VERIFIED TICKET ISSUED</span>
+            </div>
+            <a href="images/05_VERIFIED_MASSIVE_WASTE_DUMP.jpg" target="_blank">
+              <img src="images/05_VERIFIED_MASSIVE_WASTE_DUMP.jpg" class="card-img-top img-fluid" alt="Case 5: Municipal Waste -> Spatial Footprint Density Confirms Severe Dump">
+            </a>
+            <div class="card-body">
+              <h5 class="card-title text-primary">Case 5: Municipal Waste -> Spatial Footprint Density Confirms Severe Dump</h5>
+              <p class="card-text"><strong>Assigned Department:</strong> Solid Waste Management (SWM) Heavy Fleet</p>
+              <div class="p-2 mb-2 bg-light rounded border">
+                <small><strong>Objective 2 Corroboration:</strong> spatial_waste_clustering</small><br>
+                <small><strong>Confidence Progression:</strong> 42.0% (Unc: 58.0%) &rarr; <span class="text-success font-weight-bold">82.0%</span></small>
+              </div>
+              <p class="card-text text-muted"><small><strong>Action Order:</strong> VERIFIED: Extensive municipal waste dump spanning 26.24% of scene. Dispatching heavy compactor truck.</small></p>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+              <span class="text-success font-weight-bold">Saved: $0 (Verified)</span>
+              <a href="tickets/05_VERIFIED_MASSIVE_WASTE_DUMP.json" target="_blank" class="btn btn-sm btn-outline-primary">View JSON Ticket</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6 mb-4">
+          <div class="card h-100 shadow-sm border-2 border-info">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+              <span class="font-weight-bold">06_DISMISSED_ISOLATED_LITTER</span>
+              <span class="badge badge-info p-2">FALSE ALARM DISMISSED</span>
+            </div>
+            <a href="images/06_DISMISSED_ISOLATED_LITTER.jpg" target="_blank">
+              <img src="images/06_DISMISSED_ISOLATED_LITTER.jpg" class="card-img-top img-fluid" alt="Case 6: False Alarm Prevention -> Spatial Density Suppresses Single Litter Item">
+            </a>
+            <div class="card-body">
+              <h5 class="card-title text-primary">Case 6: False Alarm Prevention -> Spatial Density Suppresses Single Litter Item</h5>
+              <p class="card-text"><strong>Assigned Department:</strong> Street Sweeping Schedule</p>
+              <div class="p-2 mb-2 bg-light rounded border">
+                <small><strong>Objective 2 Corroboration:</strong> spatial_waste_clustering</small><br>
+                <small><strong>Confidence Progression:</strong> 42.0% (Unc: 58.0%) &rarr; <span class="text-success font-weight-bold">88.0%</span></small>
+              </div>
+              <p class="card-text text-muted"><small><strong>Action Order:</strong> DISMISSED: Isolated litter (0.63% area). Suppressed heavy compactor dispatch. Added to routine morning sweeping. Preserved $350.</small></p>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+              <span class="text-success font-weight-bold">Saved: $350</span>
+              <a href="tickets/06_DISMISSED_ISOLATED_LITTER.json" target="_blank" class="btn btn-sm btn-outline-primary">View JSON Ticket</a>
+            </div>
+          </div>
+        </div>
+        
+    </div>
+  </div>
+</body>
+</html>

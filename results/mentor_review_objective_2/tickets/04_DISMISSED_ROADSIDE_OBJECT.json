@@ -1,0 +1,47 @@
+{
+  "ticket_header": {
+    "system": "Urban Sentinel Autonomous Municipal Infrastructure Verification Engine",
+    "ticket_id": "INC-EA28A1CA",
+    "timestamp": "2026-11-10T15:23:44.441739",
+    "test_case": "04_DISMISSED_ROADSIDE_OBJECT"
+  },
+  "initial_perception": {
+    "sensor_modality": "Visual RGB (Open-Vocabulary VLM OWLv2 + BLIP)",
+    "scene_transcription": "A street with a bunch of debris on the side of it",
+    "defect_category": "ROAD_BLOCKAGE_HAZARD",
+    "defect_type": "ROADSIDE_NON_BLOCKING_OBJECT",
+    "initial_confidence": 0.42,
+    "initial_uncertainty": 0.58,
+    "bounding_box_coordinates": [
+      978.0,
+      366.0,
+      1337.0,
+      522.0
+    ]
+  },
+  "closed_loop_verification_policy": {
+    "operational_policy_zone": "ACTIVE_EVIDENCE_ACQUISITION",
+    "decision_rule": "Tri-Zone Epistemic Boundary (0.20 <= conf < 0.60 triggers active telemetry)",
+    "secondary_modality_queried": "road_corridor_geometry",
+    "sensor_telemetry_payload": {
+      "lane_corridor_overlap_pct": 12.5,
+      "blockage_status": "ROADSIDE_ADJACENT",
+      "spatial_bbox": [
+        978.0,
+        366.0,
+        1337.0,
+        522.0
+      ],
+      "corridor_lateral_span_px": 963.1999999999999
+    },
+    "joint_fused_confidence": 0.9,
+    "joint_fused_uncertainty": 0.1,
+    "verification_outcome": "DISMISSED_FALSE_ALARM"
+  },
+  "municipal_dispatch_work_order": {
+    "assigned_department": "Routine Roadside Maintenance",
+    "authorized_action_order": "DISMISSED: Object is situated outside active drivable lane (12.5% lane impact). No emergency road closure needed. Preserved $650.",
+    "estimated_mobilization_cost_usd": 650.0,
+    "actual_budget_preserved_usd": 650.0
+  }
+}

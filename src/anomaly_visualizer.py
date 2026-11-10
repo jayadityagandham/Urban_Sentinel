@@ -34,7 +34,14 @@ class AnomalyVisualizer:
         """Renders executive municipal HUD banner at the top of the image."""
         h, w = img.shape[:2]
         vlm_trans = result.get("vlm_transcription")
-        banner_h = 98 if vlm_trans else 75
+        verif_hud = result.get("verification_hud")
+
+        if vlm_trans and verif_hud:
+            banner_h = 120
+        elif vlm_trans or verif_hud:
+            banner_h = 98
+        else:
+            banner_h = 75
 
         # Create dark translucent banner
         overlay = img.copy()
@@ -60,7 +67,15 @@ class AnomalyVisualizer:
         is_studio = result.get("is_studio_image", False)
 
         # Hazard badge color
-        if is_studio:
+        if verif_hud and verif_hud.get("status") == "DISMISSED":
+            badge_color = (180, 120, 0)   # Teal/Marine Blue
+            status_text = f"FALSE ALARM DISMISSED (+${verif_hud.get('cost_saved', 0):.0f} SAVED)"
+            primary_dept = "Stormwater Runoff & Routine Maintenance"
+        elif verif_hud and verif_hud.get("status") == "VERIFIED":
+            badge_color = (0, 0, 220)    # Hazard Red
+            status_text = f"OBJECTIVE 2: VERIFIED TICKET [{verif_hud.get('dept_tag', 'HMWSSB')}]"
+            primary_dept = verif_hud.get("dept", "Emergency Municipal Operations")
+        elif is_studio:
             badge_color = (60, 60, 60)   # Slate Neutral Gray
             status_text = "CATALOG / STUDIO ITEM"
             primary_dept = "No Action Required (Studio Catalog Specimen)"
@@ -116,14 +131,31 @@ class AnomalyVisualizer:
         )
 
         # VLM Transcription Line
+        y_cursor = 80
         if vlm_trans:
             cv2.putText(
                 img,
                 f"VLM TRANSCRIPTION: \"{vlm_trans}\"",
-                (15, 80),
+                (15, y_cursor),
                 cv2.FONT_HERSHEY_DUPLEX,
                 0.46,
                 (0, 220, 255),
+                1,
+                cv2.LINE_AA
+            )
+            y_cursor += 24
+
+        # Objective 2 Verification Line
+        if verif_hud:
+            v_text = verif_hud.get("text", "")
+            v_color = (0, 235, 120) if verif_hud.get("status") == "VERIFIED" else (255, 215, 60)
+            cv2.putText(
+                img,
+                f"OBJECTIVE 2 VERIFICATION: {v_text}",
+                (15, y_cursor),
+                cv2.FONT_HERSHEY_DUPLEX,
+                0.45,
+                v_color,
                 1,
                 cv2.LINE_AA
             )
@@ -145,7 +177,9 @@ class AnomalyVisualizer:
             img = image.copy()
 
         h, w = img.shape[:2]
-        banner_min_y = 104 if result.get("vlm_transcription") else 82
+        has_vlm = bool(result.get("vlm_transcription"))
+        has_verif = bool(result.get("verification_hud"))
+        banner_min_y = 126 if (has_vlm and has_verif) else (104 if (has_vlm or has_verif) else 82)
 
         # 1. Draw Road Surface Damage (Potholes + Cracks)
         for rd in result.get("road_damage", []):

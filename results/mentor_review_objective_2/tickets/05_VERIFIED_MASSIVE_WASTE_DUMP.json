@@ -1,0 +1,40 @@
+{
+  "ticket_header": {
+    "system": "Urban Sentinel Autonomous Municipal Infrastructure Verification Engine",
+    "ticket_id": "INC-0C2E5FB0",
+    "timestamp": "2026-11-10T15:23:44.901954",
+    "test_case": "05_VERIFIED_MASSIVE_WASTE_DUMP"
+  },
+  "initial_perception": {
+    "sensor_modality": "Visual RGB (Open-Vocabulary VLM OWLv2 + BLIP)",
+    "scene_transcription": "A pile of trash on the side of a street",
+    "defect_category": "WASTE_ACCUMULATION_DUMP",
+    "defect_type": "MASSIVE_MUNICIPAL_WASTE_DUMP",
+    "initial_confidence": 0.42,
+    "initial_uncertainty": 0.58,
+    "bounding_box_coordinates": [
+      152.0,
+      275.0,
+      876.0,
+      658.0
+    ]
+  },
+  "closed_loop_verification_policy": {
+    "operational_policy_zone": "ACTIVE_EVIDENCE_ACQUISITION",
+    "decision_rule": "Tri-Zone Epistemic Boundary (0.20 <= conf < 0.60 triggers active telemetry)",
+    "secondary_modality_queried": "spatial_waste_clustering",
+    "sensor_telemetry_payload": {
+      "waste_spatial_area_pct": 26.24,
+      "clustering_classification": "SEVERE_MUNICIPAL_DUMP"
+    },
+    "joint_fused_confidence": 0.82,
+    "joint_fused_uncertainty": 0.18,
+    "verification_outcome": "VERIFIED_DISPATCH_ORDER"
+  },
+  "municipal_dispatch_work_order": {
+    "assigned_department": "Solid Waste Management (SWM) Heavy Fleet",
+    "authorized_action_order": "VERIFIED: Extensive municipal waste dump spanning 26.24% of scene. Dispatching heavy compactor truck.",
+    "estimated_mobilization_cost_usd": 350.0,
+    "actual_budget_preserved_usd": 0.0
+  }
+}

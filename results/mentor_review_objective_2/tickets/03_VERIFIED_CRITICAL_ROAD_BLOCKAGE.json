@@ -1,0 +1,47 @@
+{
+  "ticket_header": {
+    "system": "Urban Sentinel Autonomous Municipal Infrastructure Verification Engine",
+    "ticket_id": "INC-1E6DA1C4",
+    "timestamp": "2026-11-10T15:23:43.899554",
+    "test_case": "03_VERIFIED_CRITICAL_ROAD_BLOCKAGE"
+  },
+  "initial_perception": {
+    "sensor_modality": "Visual RGB (Open-Vocabulary VLM OWLv2 + BLIP)",
+    "scene_transcription": "A street with a bunch of debris on the side of it",
+    "defect_category": "ROAD_BLOCKAGE_HAZARD",
+    "defect_type": "CRITICAL_ROADWAY_BLOCKAGE_VERIFIED",
+    "initial_confidence": 0.42,
+    "initial_uncertainty": 0.58,
+    "bounding_box_coordinates": [
+      207.0,
+      320.0,
+      682.0,
+      455.0
+    ]
+  },
+  "closed_loop_verification_policy": {
+    "operational_policy_zone": "ACTIVE_EVIDENCE_ACQUISITION",
+    "decision_rule": "Tri-Zone Epistemic Boundary (0.20 <= conf < 0.60 triggers active telemetry)",
+    "secondary_modality_queried": "road_corridor_geometry",
+    "sensor_telemetry_payload": {
+      "lane_corridor_overlap_pct": 49.2,
+      "blockage_status": "PARTIAL_ROAD_BLOCKAGE",
+      "spatial_bbox": [
+        207.0,
+        320.0,
+        682.0,
+        455.0
+      ],
+      "corridor_lateral_span_px": 963.1999999999999
+    },
+    "joint_fused_confidence": 0.6168,
+    "joint_fused_uncertainty": 0.3832,
+    "verification_outcome": "VERIFIED_DISPATCH_ORDER"
+  },
+  "municipal_dispatch_work_order": {
+    "assigned_department": "Traffic Police & Disaster Response Force (DRF)",
+    "authorized_action_order": "CRITICAL: Corridor geometry confirms 49.2% lane blockage. Immediate emergency diversion and barrier removal team dispatched.",
+    "estimated_mobilization_cost_usd": 650.0,
+    "actual_budget_preserved_usd": 0.0
+  }
+}
