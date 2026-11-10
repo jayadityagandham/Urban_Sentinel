@@ -177,6 +177,7 @@ def run_legacy_detector_mode(category: str, image_path: Path, conf: float, outpu
 
 def main():
     parser = argparse.ArgumentParser(description="Urban Sentinel Anomaly Predictor")
+    parser.add_argument("--batch", action="store_true", help="Batch process all images uploaded to data/user_test_uploads/")
     parser.add_argument("--verify", action="store_true", help="Run Closed-Loop Objectives 1 & 2 Verification (VLM + Uncertainty Policy)")
     parser.add_argument("--vlm", action="store_true", help="Run Vision-Language Model (VLM) Grounded Perception (OWLv2 + BLIP)")
     parser.add_argument("--anomaly", action="store_true", help="Run Master Anomaly Assessment Engine")
@@ -185,6 +186,11 @@ def main():
     parser.add_argument("--conf", type=float, default=0.20, help="Confidence threshold")
     parser.add_argument("--output", type=str, default=None, help="Output image path")
     args = parser.parse_args()
+
+    if args.batch:
+        from scripts.process_user_uploads import process_user_uploads
+        process_user_uploads()
+        return
 
     # Select image
     if args.image:
