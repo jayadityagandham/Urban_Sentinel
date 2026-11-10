@@ -52,7 +52,14 @@ def run_mentor_review_demo():
     results_dir = ROOT / "results" / "predictions" / "mentor_review"
     results_dir.mkdir(parents=True, exist_ok=True)
     
-    artifact_dir = Path(r"C:\Users\krant\.gemini\antigravity\brain\deab7ebc-0235-431d-8d11-a09c610841b9")
+    current_brain = Path(r"C:\Users\krant\.gemini\antigravity\brain\49eafaab-bb8b-4380-8bd8-b0a8c0115bf8")
+    legacy_brain = Path(r"C:\Users\krant\.gemini\antigravity\brain\deab7ebc-0235-431d-8d11-a09c610841b9")
+    if current_brain.exists():
+        artifact_dir = current_brain
+    elif legacy_brain.exists():
+        artifact_dir = legacy_brain
+    else:
+        artifact_dir = results_dir
 
     # 1. Initialize Engines
     print("--- [1/3] Loading Multi-Modal Perception & Verification Engines ---")
@@ -241,9 +248,12 @@ def run_mentor_review_demo():
 
         # Copy to artifact dir for direct presentation
         artifact_copy_path = artifact_dir / out_img_name
-        shutil.copy2(out_img_path, artifact_copy_path)
-        print(f"    * Visual Evidence Saved:   {out_img_path}")
-        print(f"    * Presentation Artifact:   {artifact_copy_path}")
+        try:
+            shutil.copy2(out_img_path, artifact_copy_path)
+            print(f"    * Visual Evidence Saved:   {out_img_path}")
+            print(f"    * Presentation Artifact:   {artifact_copy_path}")
+        except Exception:
+            print(f"    * Visual Evidence Saved:   {out_img_path}")
 
         demonstration_audit.append({
             "scenario_id": sc["id"],
@@ -289,4 +299,13 @@ def run_mentor_review_demo():
 
 
 if __name__ == "__main__":
-    run_mentor_review_demo()
+    import argparse
+    parser = argparse.ArgumentParser(description="Urban Sentinel - Mentor Review Test Runner")
+    parser.add_argument("--image", type=str, default=None, help="Path to a single test image to evaluate")
+    args = parser.parse_args()
+
+    if args.image:
+        from predict import run_verification_mode
+        run_verification_mode(Path(args.image))
+    else:
+        run_mentor_review_demo()

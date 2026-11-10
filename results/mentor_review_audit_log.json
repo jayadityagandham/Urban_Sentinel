@@ -66,7 +66,7 @@
       "sensor_id": "IOT-PIPE-HYDRO-0428",
       "subterranean_depth_m": 1.8,
       "pipeline_material": "Ductile Iron Main (300mm)",
-      "acoustic_inference_latency_ms": 21.223,
+      "acoustic_inference_latency_ms": 23.797,
       "detected_acoustic_class": "leak",
       "leak_emission_probability": 0.9992,
       "dominant_resonance_hz": 120.0
@@ -94,7 +94,7 @@
       "sensor_id": "IOT-PIPE-HYDRO-0428",
       "subterranean_depth_m": 1.8,
       "pipeline_material": "Ductile Iron Main (300mm)",
-      "acoustic_inference_latency_ms": 2.593,
+      "acoustic_inference_latency_ms": 2.715,
       "detected_acoustic_class": "normal_flow",
       "leak_emission_probability": 0.0677,
       "dominant_resonance_hz": 16.0
